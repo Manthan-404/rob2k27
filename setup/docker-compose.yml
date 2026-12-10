@@ -1,0 +1,25 @@
+services:
+  robot_sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USERNAME: dev
+        USER_UID: 1000
+        USER_GID: 1000
+    image: robot-sim:jazzy-harmonic
+    container_name: robot_sim
+    network_mode: host
+    ipc: host
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XDG_RUNTIME_DIR}:${XDG_RUNTIME_DIR}
+      - ./ws:/home/dev/ws
+    # NVIDIA GPU only: uncomment next 2 lines (needs nvidia-container-toolkit)
+    # gpus: all
