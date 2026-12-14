@@ -1,0 +1,184 @@
+0. Sources and conventions
+Sources: Rulebook V1.1 (Oct 2026) and Appendix V1.1 (Oct 2026).
+Where the two differ, the Rulebook prevails.
+Appendix drawing colours are indicative only. The RGB values in Rulebook §14 are authoritative, and that is what this spec uses.
+Units: all values below are in millimetres. Divide by 1000 for SDF (metres).
+Tolerance: every dimension and weight carries ±5%, except block weights, which carry ±20%.
+Simulation scope: model nominal values only.
+Tags:
+Every value is from the documents unless tagged [ASSUME].
+Few remain. Expose those in a parameter file.
+1. World frame and orientation
+Origin: the centre of the field, on the top surface of the ground floor (z = 0).
+Field extent: the inner faces of the Game Field Boundary are at x = ±5500 and y = ±5500.
++X points from the Red side to the Blue side. Red Team Area: x < 0. Blue Team Area: x > 0.
++Y ("North") is the side with the Storage Areas and the Mustika Pillar. It is the top of every plan view in the Appendix.
+−Y ("South") is the side with the Start/Retry Zones and the Ground Shared Area (Sky Block grid).
++Z points up.
+Symmetry: the field is mirror-symmetric about x = 0. Red at (x, y) mirrors Blue at (−x, y). The only exception is the Sky Block initial colour orientations (§8).
+Centring: Level 1 and Level 2 are both centred on the origin.
+2. Game Field Boundary and floor
+Item	Geometry	RGB
+Ground floor, Red half	x ∈ [−5500, 0], y ∈ [−5500, 5500], z = 0 (top surface)	240-210-210
+Ground floor, Blue half	x ∈ [0, 5500], same y	170-210-230
+Game Field Boundary (plywood)	Wall 50 thick × 100 high, standing outside the 11000 × 11000 floor. Inner face at ±5500, outer face at ±5550, z 0→100. Closed ring with corners filled.	100-62-0
+
+All ground-level dimensions are measured from the inner face of the boundary.
+
+3. Ground Area objects
+3.1 Start/Retry Zones: two 700 × 700 boxes per team, flat decals on the floor
+Placement: flush with the South boundary and the team's side boundary, 100 mm gap between the two boxes.
+Red: x ∈ [−5500, −4800] and x ∈ [−4700, −4000], both y ∈ [−5500, −4800]. RGB 223-34-34.
+Blue: x ∈ [4800, 5500] and x ∈ [4000, 4700], same y. RGB 50-0-255.
+Function: the same boxes serve as the ground Retry Zones. The team chooses which box holds TR and which holds BR.
+3.2 Storage Areas, 2000 (X) × 1000 (Y), flush in the North corners
+Red: x ∈ [−5500, −3500], y ∈ [4500, 5500].
+Blue: x ∈ [3500, 5500], y ∈ [4500, 5500].
+Colour: the §14 table gives the same colour as the team ground (240-210-210 / 170-210-230), so the area is not visually distinct.
+The drawings render it saturated red/blue, but drawing colours are indicative only.
+Default to the table colour. Add a toggle storage_visual: table|saturated (saturated = 223-34-34 / 50-0-255).
+3.3 Mustika Pillar and its shared square
+Shared square: 1000 × 1000, centred on the centre line. x ∈ [−500, 500], y ∈ [3750, 4750].
+750 to the North boundary; 750 to L1's North edge.
+RGB 245-240-200, the Ground Shared Area colour. Drawings show it light grey.
+Mustika Pillar:
+Cylinder centred at (0, 4250), Ø 270, height 500 (z 0→500). PVC with a wooden cap, RGB 100-62-0.
+Top receptacle: cylindrical recess Ø 180, depth 100 (recess floor at z = 400).
+Mustika at match start: seated in the receptacle, resting on the Ø180 rim.
+Centre z = 500 + √(105² − 90²) = 554.1. The ball does not touch the recess floor.
+3.4 Ground Shared Area (Sky Block grid)
+Footprint: 1200 × 1200, centred on the centre line. x ∈ [−600, 600], y ∈ [−4850, −3650], centre (0, −4250).
+650 to the South boundary; 650 to L1's South edge.
+Structure: a 100-wide border surrounds a 1000 × 1000 grid of 5 × 5 cells, each 200 × 200.
+Grid inner extent: x ∈ [−500, 500], y ∈ [−4750, −3750].
+Colours:
+Table base colour: 245-240-200.
+Drawing (indicative) detail, as optional decals:
+border light grey (~205-205-200);
+cells with (row + col) even: light yellow (~255-250-210);
+cells with (row + col) odd: grey (~200-200-195);
+centre cell: brown (~130-75-0).
+Cell indexing: r = 0 is the North row and c = 0 is the West (Red) column.
+Cell centre x = −400 + 200·c.
+Cell centre y = −3850 − 200·r.
+3.5 Center Divider, Ground segments
+Cross-section: wall 30 thick × 50 high, centred on x = 0 (x ∈ [−15, 15]), z 0→50. RGB 100-62-0.
+Ground segments (y ranges):
+[−5500, −4850]: South boundary to the Ground Shared Area.
+[−3650, −3000]: Ground Shared Area to the L1 side wall.
+[3000, 3750]: L1 side wall to the Mustika square.
+[4750, 5500]: Mustika square to the North boundary.
+Openings (no divider): the Ground Shared Area [−4850, −3650] and the Mustika square [3750, 4750].
+4. Level 1 (L1)
+Platform: solid block x ∈ [−3000, 3000], y ∈ [−3000, 3000], z 0→600.
+Colours:
+Top: Red half (x < 0) 235-180-160; Blue half (x > 0) 150-215-220.
+All four vertical L1 Side Walls: 190-190-185.
+L1 Perimeter Barrier: 30 thick × 50 high, standing on the L1 top, inside the 6000 outline.
+Outer face flush with the L1 edge; occupies the band 2970 ≤ |x| or |y| ≤ 3000; z 600→650. RGB 190-190-185.
+Continuous around all four edges, including the corners and across the centre line.
+Open only at the two Transfer Areas: x-edges ±3000, y ∈ [−1800, −800].
+Usable L1 floor: 5940 × 5940, |x|, |y| ≤ 2970. All zones and spots below are placed against the barrier's inner face.
+Center Divider on L1: 30 × 50, centred on x = 0, standing on the L1 top (z 600→650). RGB 100-62-0.
+Segments: y ∈ [−2220, −1500] and y ∈ [1500, 2220] (each 720 long, L1 Shared Area to L2).
+Openings: the L1 Shared Areas (and the barrier width) and the whole of L2.
+4.1 L1 Shared Areas: 1000 (X) × 750 (Y), centred on x = 0, RGB 245-240-200 (drawn grey)
+North: x ∈ [−500, 500], y ∈ [2220, 2970].
+South: x ∈ [−500, 500], y ∈ [−2970, −2220].
+4.2 Building Spots on L1: six, 500 × 500, RGB 40-100-50, 1 mm decals at z = 600
+Spot	x	y	Owner
+Red NW	[−2970, −2470]	[2470, 2970]	Red
+Red SW	[−2970, −2470]	[−2970, −2470]	Red
+Blue NE	[2470, 2970]	[2470, 2970]	Blue
+Blue SE	[2470, 2970]	[−2970, −2470]	Blue
+North shared	[−250, 250]	[2470, 2970]	Shared (inside the North L1 Shared Area)
+South shared	[−250, 250]	[−2970, −2470]	Shared (inside the South L1 Shared Area)
+
+Check: the SE spot sits 1970 east of the shared area's edge at x = 500, which matches the drawing.
+
+4.3 L1 Retry Zones: 700 × 700 against the North barrier
+Red: x ∈ [−2200, −1500], y ∈ [2270, 2970]. RGB 223-34-34.
+Blue: x ∈ [1500, 2200], same y. RGB 50-0-255.
+Each zone's inner edge is 1500 from the centre line.
+5. Ramp, Transfer Area and stairs
+Location: one set per team, outside L1's side wall. Red: x ∈ [−4000, −3000]. Blue: mirror, x ∈ [3000, 4000]. Width 1000 in X.
+Layout along Y, from L1's North edge to its South edge: 300 gap, ramp 3500, Transfer Area 1000, stairs 900, 300 gap. Total 6000.
+Element	y range	Geometry	RGB Red / Blue
+Ground gap	[2700, 3000]	Bare ground	ground colour
+Ramp	[−800, 2700]	Solid wedge. z = 0 at y = 2700 (low, North end) rising linearly to z = 600 at y = −800. Horizontal run 3500, slope 9.73°, sloped length ≈ 3551. Side faces in ramp colour.	200-150-140 / 130-180-200
+Transfer Area	[−1800, −800]	Solid 1000 × 1000 block, top z = 600, flush with the L1 floor. Its inner side meets L1 at the barrier opening. Its outer (x = −4000) face has no barrier.	Top 245-170-60 / 60-170-245. Sides: unspecified; drawn salmon, so use the ramp colour [ASSUME]
+Stairs	[−2700, −1800]	Three solid steps, each 300 (Y) × 1000 (X) × 150 rise. Treads: z = 150 on [−2700, −2400], z = 300 on [−2400, −2100], z = 450 on [−2100, −1800]. A final 150 rise reaches the Transfer Area at 600.	235-180-160 / 150-215-220
+Ground gap	[−3000, −2700]	Bare ground	ground colour
+Ground corridor: from the outside of the ramp/stairs (x = ∓4000) to the side boundary (∓5500) is 1500 mm of open ground.
+6. Level 2 (L2)
+Platform: solid block x ∈ [−1500, 1500], y ∈ [−1500, 1500], z 600→900 (300 above L1).
+Top and L2 Side Walls: RGB 190-190-185.
+Barriers and stairs: no perimeter barrier and no divider. The whole of L2 is shared.
+No stairs to L1. BR may climb on from anywhere.
+The dashed centre line in the drawing is only a reference line. Do not model it.
+Building spots: four 500 × 500 squares, RGB 40-100-50, flush in the L2 corners. x ∈ [−1500, −1000] or [1000, 1500]; y ∈ [−1500, −1000] or [1000, 1500]. z = 900.
+Central Pillar: cylinder at (0, 0), Ø 270, height 800 (z 900→1700). PVC with a wooden cap, RGB 100-62-0.
+Receptacle: Ø 180, depth 100 (floor at z = 1600).
+An enshrined Mustika has its centre at z = 1754.1. Empty at the start.
+7. Earth Blocks: 20 per team
+Size: 350 cube, 3-layer corrugated cardboard.
+Mass: 0.60 kg. Inertia I = m·a²/6 = 0.01225 kg·m² about each axis.
+Colour: the box's original colour, uniform on all six faces, matte.
+No RGB is specified; refer to the product photo.
+Approximate from the photos [ASSUME]: Red ≈ 235-40-40, Blue ≈ 60-80-190.
+Initial placement: placed by the team, inside its own Storage Area, with stacks at most 2 high.
+Default [ASSUME]: 5 columns × 2 rows × 2 layers.
+Red centres: x ∈ {−5200, −4850, −4500, −4150, −3800}, y ∈ {4825, 5175}, z ∈ {175, 525}.
+Blue: mirror X.
+8. Sky Blocks: 12, shared
+Size: 200 cube, 3-layer corrugated cardboard box with a tuck-in lid (a small tab on the lid face).
+Mass: 0.22 kg. Inertia ≈ 0.001467 kg·m².
+Colouring (from the Appendix photos): the cube is split at mid-height into a red half and a blue half.
+One end face, the lid, is fully one colour, for example red.
+The opposite end face is fully the other colour, blue.
+The four side faces are each half red and half blue, split along the mid-plane.
+Model as: two 200 × 200 × 100 visual boxes in one link, with one 200³ collision box.
+Approximate colours [ASSUME]: red ≈ 240-50-45; blue ≈ 35-45-120, a darker navy than the Earth Block blue.
+Initial placement:
+Each block sits on one of the 12 light-yellow cells, (r + c) even, excluding the centre (2,2).
+Each block lies on its side, so the colour split plane is vertical and the top face shows half red and half blue. Neither team's colour faces up.
+The table gives the direction (in the horizontal plane) that the red half faces; the blue half faces the opposite way.
+This comes from Rulebook Figure 4, assuming its top = North and its left = Red, matching the Appendix plan-view convention.
+Block centre z = 100.
+r,c	Centre (x, y)	Red half toward
+0,0	(−400, −3850)	+Y (North)
+0,2	(0, −3850)	+Y
+0,4	(400, −3850)	−Y
+1,1	(−200, −4050)	+X (East)
+1,3	(200, −4050)	−X
+2,0	(−400, −4250)	−Y
+2,4	(400, −4250)	+Y
+3,1	(−200, −4450)	−X
+3,3	(200, −4450)	+X
+4,0	(−400, −4650)	+Y
+4,2	(0, −4650)	−Y
+4,4	(400, −4650)	−Y
+Figure 4 side bars: the red and blue bars beside the grid only indicate the team sides. They are not field objects.
+9. Mustika
+Ball: Mikasa V300W volleyball, size 5, synthetic leather. Use Ø 210 (circumference 65–67 cm).
+Mass: 0.27 kg (range 0.26–0.28). Thin-shell inertia (2/3)·m·r² ≈ 0.00198 kg·m².
+Colours: yellow panels ≈ Pantone 1235 C (≈ 255-184-28) and blue panels (a royal blue) in the original pattern.
+Spares (V1.1): the organiser keeps spare identical Mustikas and refills the Mustika Pillar until one is enshrined. Implement this in the game-manager node, not in the world file.
+10. Do not model
+The decorative cubes outside the field in Rulebook Figures 1–2.
+Dimension lines, leader lines and labels in the drawings.
+The dashed centre-line markers in the plan views.
+Robots: they spawn separately, inside the Start/Retry Zones.
+11. Gazebo Harmonic implementation notes
+Field model: one static model built from box primitives (floor halves, L1, L2, Transfer Areas, stair steps, fences, barriers).
+Ramp: a wedge mesh, or a box rotated 9.73° and clipped so its top surface runs from (y = 2700, z = 0) to (y = −800, z = 600).
+Decals: colour patches (zones, spots, shared areas, grid cells) as visual-only boxes 1 mm thick, raised 0.5 mm, to avoid z-fighting.
+Pillars: a cylinder with a Ø180 × 100 recess. Use a mesh, or an outer ring approximated by a thin-walled tube plus a solid lower cylinder (Mustika Pillar 0→400; Central Pillar 900→1600).
+Materials: <diffuse> = RGB/255; <ambient> ≈ 0.8 × diffuse; low specular (water paint and cardboard are matte).
+Physics [ASSUME]: μ ≈ 0.5 cardboard on plywood, μ ≈ 0.6 ball, slight restitution on the ball. DART or Bullet-Featherstone, step 1 ms.
+Game objects: spawn all dynamic objects (40 Earth Blocks, 12 Sky Blocks, 1 Mustika) from a launch file at the poses above, so reset and retry logic can respawn them.
+
+Remaining assumptions:
+
+Visual-only: block and ball RGB values (the documents point to the real product) and the Transfer Area side-face colour.
+Simulation defaults: physics parameters and the Earth Block stacking layout (each team chooses its own).

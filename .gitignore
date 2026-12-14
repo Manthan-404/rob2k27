@@ -1,0 +1,11 @@
+# ROS2 colcon artifacts
+ws/build/
+ws/install/
+ws/log/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local temp
+.DS_Store

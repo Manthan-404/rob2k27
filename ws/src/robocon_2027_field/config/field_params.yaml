@@ -1,0 +1,80 @@
+# Visual/topology options for the generated static field.
+#
+# storage_visual:
+#   table     - Rulebook Section 14 colour for the Storage Area (same colour as
+#               the team's Ground Area). This is the authoritative default.
+#   saturated - Team red/blue used in the Appendix drawings (drawing colours are
+#               indicative only).
+storage_visual: table
+
+# Appendix Figure 3.2(c) shows the optional 5 x 5 Sky Block grid detail.
+# The authoritative table colour is the 1200 x 1200 base; these cell decals are
+# visual detail only. Set false to show only the solid 245-240-200 base.
+shared_grid_decals: true
+
+# ---------------------------------------------------------------------------
+# Simulation assumptions (map.txt tags these [ASSUME]).
+#
+# None of these values are specified by Rulebook V1.1 or Appendix V1.1.  They
+# are exposed so a venue can override them without editing the generator or
+# the spawner.  Document colours and dimensions are never taken from here.
+# ---------------------------------------------------------------------------
+assumptions:
+  # Rulebook 14 points to the product photo.  Approximated from Appendix
+  # Figures 1-3.
+  earth_block_rgb:
+    red: [235, 40, 40]
+    blue: [60, 80, 190]
+
+  # Appendix photos: red half and a darker navy blue half.
+  sky_block_rgb:
+    red: [240, 50, 45]
+    blue: [35, 45, 120]
+
+  # The Transfer Area side faces are not specified; the drawing renders them
+  # salmon.  Ramp colours are reused (map.txt 5).
+  transfer_area_side_rgb:
+    red: [200, 150, 140]
+    blue: [130, 180, 200]
+
+  # Rulebook 14: Mikasa V300W, Pantone 1235C yellow and Pantone 3591C blue.
+  # RGB is the published screen approximation of those spot inks.
+  mustika_panel_rgb:
+    yellow: [255, 184, 28]
+    blue: [3, 37, 126]
+
+  # Spawn Earth Blocks at the default Storage Area layout.
+  # Set false to keep Storage Areas empty so teams/placeholders can place blocks
+  # manually (e.g. Gazebo Resource Spawner / Entity Tree duplicate).
+  spawn_earth_blocks: false
+
+  # map.txt 7 default: 5 columns x 2 rows x 2 layers.  Each team chooses its
+  # own stacking layout at a real match.
+  earth_block_layout:
+    columns: 5
+    rows: 2
+    layers: 2
+
+  # Spawn Sky Blocks this far above the floor instead of exactly touching it.
+  # An exact zero-gap drop lets the solver find asymmetric corner penetration
+  # on the first step and leaves a visible 1-2 degree tilt.  1 mm settles in
+  # about 15 ms and lands flat.
+  sky_spawn_clearance_mm: 1.0
+
+  # map.txt 11 Physics [ASSUME]. Values below are sim defaults; Rulebook/
+  # Appendix do not specify friction/restitution. User-supplied dry ranges:
+  # - Corrugated cardboard on water-painted plywood: mu_s 0.35-0.50, mu_k 0.25-0.40
+  # - Corrugated cardboard on corrugated cardboard:   mu_s 0.35-0.60, mu_k 0.25-0.45
+  # - Mikasa V300W synthetic leather on painted plywood/floor: mu_s 0.45-0.70, mu_k 0.35-0.55
+  # - Synthetic leather on oil-painted wood (pillar cap):      mu_s 0.40-0.65, mu_k 0.30-0.50
+  # - Volleyball rolling resistance on smooth sealed wood: C_rr 0.01-0.025
+  # Picked midpoints / conservative sim values from those ranges.
+  physics:
+    engine: dart              # dart or bullet-featherstone
+    max_step_size: 0.001      # 1 ms
+    real_time_factor: 1.0
+    mu_cardboard_plywood: 0.42   # cardboard-field; cardboard-cardboard overlap
+    mu_mustika: 0.55             # synthetic leather on painted/oil-painted wood
+    mustika_restitution: 0.2
+    mustika_rolling_friction: 0.02
+    mustika_angular_damping: 0.15

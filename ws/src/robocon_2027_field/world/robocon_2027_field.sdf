@@ -1,0 +1,3619 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="robocon_2027_field">
+    <physics name="1ms" type="dart">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+
+    <scene>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.32 0.34 0.37 1</background>
+      <shadows>true</shadows>
+      <grid>false</grid>
+      <origin_visual>false</origin_visual>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 20 0 0 0</pose>
+      <diffuse>0.9 0.88 0.84 1</diffuse>
+      <specular>0.15 0.15 0.15 1</specular>
+      <direction>-0.4 0.25 -0.9</direction>
+    </light>
+    <light type="directional" name="fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 20 0 0 0</pose>
+      <diffuse>0.35 0.37 0.42 1</diffuse>
+      <specular>0.0 0.0 0.0 1</specular>
+      <direction>0.5 -0.4 -0.8</direction>
+    </light>
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+
+    <model name="game_field">
+      <static>true</static>
+      <self_collide>false</self_collide>
+    <link name="ground_floor_red">
+      <pose>-2.75 0 -0.05 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>5.5 11 0.1</size></box>
+        </geometry>
+        <material>
+          <ambient>0.752941 0.658824 0.658824 1</ambient>
+          <diffuse>0.941176 0.823529 0.823529 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>5.5 11 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="ground_floor_blue">
+      <pose>2.75 0 -0.05 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>5.5 11 0.1</size></box>
+        </geometry>
+        <material>
+          <ambient>0.533333 0.658824 0.721569 1</ambient>
+          <diffuse>0.666667 0.823529 0.901961 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>5.5 11 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="boundary_north">
+      <pose>0 5.525 0.05 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>11.1 0.05 0.1</size></box>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>11.1 0.05 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="boundary_south">
+      <pose>0 -5.525 0.05 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>11.1 0.05 0.1</size></box>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>11.1 0.05 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="boundary_east">
+      <pose>5.525 0 0.05 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.05 11 0.1</size></box>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.05 11 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="boundary_west">
+      <pose>-5.525 0 0.05 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.05 11 0.1</size></box>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.05 11 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="start_retry_red_0">
+      <pose>-5.15 -5.15 0.001 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.7 0.7 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.699608 0.106667 0.106667 1</ambient>
+          <diffuse>0.87451 0.133333 0.133333 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="start_retry_red_1">
+      <pose>-4.35 -5.15 0.001 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.7 0.7 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.699608 0.106667 0.106667 1</ambient>
+          <diffuse>0.87451 0.133333 0.133333 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="start_retry_blue_0">
+      <pose>5.15 -5.15 0.001 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.7 0.7 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0 0.8 1</ambient>
+          <diffuse>0.196078 0 1 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="start_retry_blue_1">
+      <pose>4.35 -5.15 0.001 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.7 0.7 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0 0.8 1</ambient>
+          <diffuse>0.196078 0 1 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="storage_red">
+      <pose>-4.5 5 0.001 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>2 1 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.752941 0.658824 0.658824 1</ambient>
+          <diffuse>0.941176 0.823529 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="storage_blue">
+      <pose>4.5 5 0.001 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>2 1 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.533333 0.658824 0.721569 1</ambient>
+          <diffuse>0.666667 0.823529 0.901961 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="storage_red_outline_n">
+      <pose>-4.5 5.485 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>2 0.03 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.699608 0.106667 0.106667 1</ambient>
+          <diffuse>0.87451 0.133333 0.133333 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="storage_red_outline_s">
+      <pose>-4.5 4.515 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>2 0.03 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.699608 0.106667 0.106667 1</ambient>
+          <diffuse>0.87451 0.133333 0.133333 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="storage_red_outline_w">
+      <pose>-5.485 5 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.94 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.699608 0.106667 0.106667 1</ambient>
+          <diffuse>0.87451 0.133333 0.133333 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="storage_red_outline_e">
+      <pose>-3.515 5 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.94 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.699608 0.106667 0.106667 1</ambient>
+          <diffuse>0.87451 0.133333 0.133333 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="storage_blue_outline_n">
+      <pose>4.5 5.485 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>2 0.03 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0 0.8 1</ambient>
+          <diffuse>0.196078 0 1 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="storage_blue_outline_s">
+      <pose>4.5 4.515 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>2 0.03 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0 0.8 1</ambient>
+          <diffuse>0.196078 0 1 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="storage_blue_outline_w">
+      <pose>3.515 5 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.94 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0 0.8 1</ambient>
+          <diffuse>0.196078 0 1 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="storage_blue_outline_e">
+      <pose>5.485 5 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.94 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0 0.8 1</ambient>
+          <diffuse>0.196078 0 1 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="mustika_pillar_shared_square">
+      <pose>0 4.25 0.001 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 1 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.768627 0.752941 0.627451 1</ambient>
+          <diffuse>0.960784 0.941176 0.784314 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="ground_shared_area_base">
+      <pose>0 -4.25 0.001 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1.2 1.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.768627 0.752941 0.627451 1</ambient>
+          <diffuse>0.960784 0.941176 0.784314 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_border_north">
+      <pose>0 -3.7 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1.2 0.1 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.643137 0.643137 0.627451 1</ambient>
+          <diffuse>0.803922 0.803922 0.784314 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_border_south">
+      <pose>0 -4.8 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1.2 0.1 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.643137 0.643137 0.627451 1</ambient>
+          <diffuse>0.803922 0.803922 0.784314 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_border_west">
+      <pose>-0.55 -4.25 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.1 1 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.643137 0.643137 0.627451 1</ambient>
+          <diffuse>0.803922 0.803922 0.784314 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_border_east">
+      <pose>0.55 -4.25 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.1 1 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.643137 0.643137 0.627451 1</ambient>
+          <diffuse>0.803922 0.803922 0.784314 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_0_0">
+      <pose>-0.4 -3.85 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_0_1">
+      <pose>-0.2 -3.85 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_0_2">
+      <pose>0 -3.85 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_0_3">
+      <pose>0.2 -3.85 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_0_4">
+      <pose>0.4 -3.85 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_1_0">
+      <pose>-0.4 -4.05 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_1_1">
+      <pose>-0.2 -4.05 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_1_2">
+      <pose>0 -4.05 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_1_3">
+      <pose>0.2 -4.05 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_1_4">
+      <pose>0.4 -4.05 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_2_0">
+      <pose>-0.4 -4.25 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_2_1">
+      <pose>-0.2 -4.25 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_2_2">
+      <pose>0 -4.25 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.407843 0.235294 0 1</ambient>
+          <diffuse>0.509804 0.294118 0 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_2_3">
+      <pose>0.2 -4.25 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_2_4">
+      <pose>0.4 -4.25 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_3_0">
+      <pose>-0.4 -4.45 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_3_1">
+      <pose>-0.2 -4.45 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_3_2">
+      <pose>0 -4.45 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_3_3">
+      <pose>0.2 -4.45 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_3_4">
+      <pose>0.4 -4.45 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_4_0">
+      <pose>-0.4 -4.65 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_4_1">
+      <pose>-0.2 -4.65 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_4_2">
+      <pose>0 -4.65 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_4_3">
+      <pose>0.2 -4.65 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.627451 0.611765 1</ambient>
+          <diffuse>0.784314 0.784314 0.764706 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="gsa_cell_4_4">
+      <pose>0.4 -4.65 0.002 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.2 0.2 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.784314 0.658824 1</ambient>
+          <diffuse>1 0.980392 0.823529 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="ground_center_divider_0">
+      <pose>0 -5.175 0.025 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.65 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 0.65 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="ground_center_divider_1">
+      <pose>0 -3.325 0.025 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.65 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 0.65 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="ground_center_divider_2">
+      <pose>0 3.375 0.025 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.75 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 0.75 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="ground_center_divider_3">
+      <pose>0 5.125 0.025 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.75 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 0.75 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_platform">
+      <pose>0 0 0.3 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>6 6 0.6</size></box>
+        </geometry>
+        <material>
+          <ambient>0.596078 0.596078 0.580392 1</ambient>
+          <diffuse>0.745098 0.745098 0.72549 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>6 6 0.6</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_top_red">
+      <pose>-1.5 0 0.601 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>3 6 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.737255 0.564706 0.501961 1</ambient>
+          <diffuse>0.921569 0.705882 0.627451 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_top_blue">
+      <pose>1.5 0 0.601 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>3 6 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.470588 0.67451 0.690196 1</ambient>
+          <diffuse>0.588235 0.843137 0.862745 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_barrier_north">
+      <pose>0 2.985 0.625 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>6 0.03 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.596078 0.596078 0.580392 1</ambient>
+          <diffuse>0.745098 0.745098 0.72549 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>6 0.03 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_barrier_south">
+      <pose>0 -2.985 0.625 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>6 0.03 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.596078 0.596078 0.580392 1</ambient>
+          <diffuse>0.745098 0.745098 0.72549 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>6 0.03 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_barrier_east_south">
+      <pose>2.985 -2.385 0.625 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 1.17 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.596078 0.596078 0.580392 1</ambient>
+          <diffuse>0.745098 0.745098 0.72549 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 1.17 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_barrier_east_north">
+      <pose>2.985 1.085 0.625 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 3.77 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.596078 0.596078 0.580392 1</ambient>
+          <diffuse>0.745098 0.745098 0.72549 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 3.77 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_barrier_west_south">
+      <pose>-2.985 -2.385 0.625 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 1.17 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.596078 0.596078 0.580392 1</ambient>
+          <diffuse>0.745098 0.745098 0.72549 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 1.17 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_barrier_west_north">
+      <pose>-2.985 1.085 0.625 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 3.77 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.596078 0.596078 0.580392 1</ambient>
+          <diffuse>0.745098 0.745098 0.72549 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 3.77 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_center_divider_south">
+      <pose>0 -1.86 0.625 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.72 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 0.72 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_center_divider_north">
+      <pose>0 1.86 0.625 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.72 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 0.72 0.05</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_shared_north">
+      <pose>0 2.595 0.602 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 0.75 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.768627 0.752941 0.627451 1</ambient>
+          <diffuse>0.960784 0.941176 0.784314 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_shared_south">
+      <pose>0 -2.595 0.602 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 0.75 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.768627 0.752941 0.627451 1</ambient>
+          <diffuse>0.960784 0.941176 0.784314 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_spot_red_nw">
+      <pose>-2.72 2.72 0.602 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.5 0.5 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12549 0.313725 0.156863 1</ambient>
+          <diffuse>0.156863 0.392157 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_spot_red_sw">
+      <pose>-2.72 -2.72 0.602 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.5 0.5 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12549 0.313725 0.156863 1</ambient>
+          <diffuse>0.156863 0.392157 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_spot_blue_ne">
+      <pose>2.72 2.72 0.602 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.5 0.5 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12549 0.313725 0.156863 1</ambient>
+          <diffuse>0.156863 0.392157 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_spot_blue_se">
+      <pose>2.72 -2.72 0.602 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.5 0.5 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12549 0.313725 0.156863 1</ambient>
+          <diffuse>0.156863 0.392157 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_spot_shared_north">
+      <pose>0 2.72 0.603 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.5 0.5 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12549 0.313725 0.156863 1</ambient>
+          <diffuse>0.156863 0.392157 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_spot_shared_south">
+      <pose>0 -2.72 0.603 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.5 0.5 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12549 0.313725 0.156863 1</ambient>
+          <diffuse>0.156863 0.392157 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_retry_red">
+      <pose>-1.85 2.62 0.602 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.7 0.7 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.699608 0.106667 0.106667 1</ambient>
+          <diffuse>0.87451 0.133333 0.133333 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l1_retry_blue">
+      <pose>1.85 2.62 0.602 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.7 0.7 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0 0.8 1</ambient>
+          <diffuse>0.196078 0 1 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="transfer_red">
+      <pose>-3.5 -1.3 0.3 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 1 0.6</size></box>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.470588 0.439216 1</ambient>
+          <diffuse>0.784314 0.588235 0.54902 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>1 1 0.6</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="transfer_red_top">
+      <pose>-3.5 -1.3 0.601 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 1 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.768627 0.533333 0.188235 1</ambient>
+          <diffuse>0.960784 0.666667 0.235294 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="ramp_red">
+      <pose>-3.5 0.95 0 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <mesh><uri>model://robocon_2027_field/meshes/ramp.obj</uri></mesh>
+        </geometry>
+        <material>
+          <ambient>0.627451 0.470588 0.439216 1</ambient>
+          <diffuse>0.784314 0.588235 0.54902 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="ramp_red_collision">
+      <pose>-3.5 0.890863 -0.044968 -0.169778 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box><size>1 3551.056181 0.7</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="stairs_red_0">
+      <pose>-3.5 -2.55 0.075 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 0.3 0.15</size></box>
+        </geometry>
+        <material>
+          <ambient>0.737255 0.564706 0.501961 1</ambient>
+          <diffuse>0.921569 0.705882 0.627451 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>1 0.3 0.15</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="stairs_red_1">
+      <pose>-3.5 -2.25 0.15 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 0.3 0.3</size></box>
+        </geometry>
+        <material>
+          <ambient>0.737255 0.564706 0.501961 1</ambient>
+          <diffuse>0.921569 0.705882 0.627451 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>1 0.3 0.3</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="stairs_red_2">
+      <pose>-3.5 -1.95 0.225 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 0.3 0.45</size></box>
+        </geometry>
+        <material>
+          <ambient>0.737255 0.564706 0.501961 1</ambient>
+          <diffuse>0.921569 0.705882 0.627451 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>1 0.3 0.45</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="transfer_blue">
+      <pose>3.5 -1.3 0.3 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 1 0.6</size></box>
+        </geometry>
+        <material>
+          <ambient>0.407843 0.564706 0.627451 1</ambient>
+          <diffuse>0.509804 0.705882 0.784314 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>1 1 0.6</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="transfer_blue_top">
+      <pose>3.5 -1.3 0.601 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 1 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.188235 0.533333 0.768627 1</ambient>
+          <diffuse>0.235294 0.666667 0.960784 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="ramp_blue">
+      <pose>3.5 0.95 0 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <mesh><uri>model://robocon_2027_field/meshes/ramp.obj</uri></mesh>
+        </geometry>
+        <material>
+          <ambient>0.407843 0.564706 0.627451 1</ambient>
+          <diffuse>0.509804 0.705882 0.784314 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="ramp_blue_collision">
+      <pose>3.5 0.890863 -0.044968 -0.169778 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box><size>1 3551.056181 0.7</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="stairs_blue_0">
+      <pose>3.5 -2.55 0.075 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 0.3 0.15</size></box>
+        </geometry>
+        <material>
+          <ambient>0.470588 0.67451 0.690196 1</ambient>
+          <diffuse>0.588235 0.843137 0.862745 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>1 0.3 0.15</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="stairs_blue_1">
+      <pose>3.5 -2.25 0.15 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 0.3 0.3</size></box>
+        </geometry>
+        <material>
+          <ambient>0.470588 0.67451 0.690196 1</ambient>
+          <diffuse>0.588235 0.843137 0.862745 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>1 0.3 0.3</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="stairs_blue_2">
+      <pose>3.5 -1.95 0.225 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>1 0.3 0.45</size></box>
+        </geometry>
+        <material>
+          <ambient>0.470588 0.67451 0.690196 1</ambient>
+          <diffuse>0.588235 0.843137 0.862745 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>1 0.3 0.45</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l2_platform">
+      <pose>0 0 0.75 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>3 3 0.3</size></box>
+        </geometry>
+        <material>
+          <ambient>0.596078 0.596078 0.580392 1</ambient>
+          <diffuse>0.745098 0.745098 0.72549 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box><size>3 3 0.3</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="l2_spot_nw">
+      <pose>-1.25 1.25 0.901 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.5 0.5 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12549 0.313725 0.156863 1</ambient>
+          <diffuse>0.156863 0.392157 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l2_spot_ne">
+      <pose>1.25 1.25 0.901 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.5 0.5 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12549 0.313725 0.156863 1</ambient>
+          <diffuse>0.156863 0.392157 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l2_spot_sw">
+      <pose>-1.25 -1.25 0.901 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.5 0.5 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12549 0.313725 0.156863 1</ambient>
+          <diffuse>0.156863 0.392157 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="l2_spot_se">
+      <pose>1.25 -1.25 0.901 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.5 0.5 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12549 0.313725 0.156863 1</ambient>
+          <diffuse>0.156863 0.392157 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="mustika_pillar_base">
+      <pose>0 4.25 0.2 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <cylinder><radius>0.135</radius><length>0.4</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <cylinder><radius>0.135</radius><length>0.4</length></cylinder>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="mustika_pillar_rim">
+      <pose>0 4.25 0.4 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <mesh><uri>model://robocon_2027_field/meshes/pillar_rim.obj</uri></mesh>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="mustika_pillar_rim_collision">
+      <collision name="segment_000">
+        <pose>0.1125 4.25 0.45 0 0 -1.570796</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_001">
+        <pose>0.112259 4.257358 0.45 0 0 -1.505346</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_002">
+        <pose>0.111538 4.264684 0.45 0 0 -1.439897</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_003">
+        <pose>0.110338 4.271948 0.45 0 0 -1.374447</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_004">
+        <pose>0.108667 4.279117 0.45 0 0 -1.308997</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_005">
+        <pose>0.10653 4.286162 0.45 0 0 -1.243547</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_006">
+        <pose>0.103936 4.293052 0.45 0 0 -1.178097</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_007">
+        <pose>0.100898 4.299757 0.45 0 0 -1.112647</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_008">
+        <pose>0.097428 4.30625 0.45 0 0 -1.047198</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_009">
+        <pose>0.09354 4.312502 0.45 0 0 -0.981748</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_010">
+        <pose>0.089252 4.318486 0.45 0 0 -0.916298</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_011">
+        <pose>0.084582 4.324176 0.45 0 0 -0.850848</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_012">
+        <pose>0.07955 4.32955 0.45 0 0 -0.785398</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_013">
+        <pose>0.074176 4.334582 0.45 0 0 -0.719948</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_014">
+        <pose>0.068486 4.339252 0.45 0 0 -0.654498</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_015">
+        <pose>0.062502 4.34354 0.45 0 0 -0.589049</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_016">
+        <pose>0.05625 4.347428 0.45 0 0 -0.523599</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_017">
+        <pose>0.049757 4.350898 0.45 0 0 -0.458149</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_018">
+        <pose>0.043052 4.353936 0.45 0 0 -0.392699</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_019">
+        <pose>0.036162 4.35653 0.45 0 0 -0.327249</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_020">
+        <pose>0.029117 4.358667 0.45 0 0 -0.261799</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_021">
+        <pose>0.021948 4.360338 0.45 0 0 -0.19635</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_022">
+        <pose>0.014684 4.361538 0.45 0 0 -0.1309</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_023">
+        <pose>0.007358 4.362259 0.45 0 0 -0.06545</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_024">
+        <pose>0 4.3625 0.45 0 0 0</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_025">
+        <pose>-0.007358 4.362259 0.45 0 0 0.06545</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_026">
+        <pose>-0.014684 4.361538 0.45 0 0 0.1309</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_027">
+        <pose>-0.021948 4.360338 0.45 0 0 0.19635</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_028">
+        <pose>-0.029117 4.358667 0.45 0 0 0.261799</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_029">
+        <pose>-0.036162 4.35653 0.45 0 0 0.327249</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_030">
+        <pose>-0.043052 4.353936 0.45 0 0 0.392699</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_031">
+        <pose>-0.049757 4.350898 0.45 0 0 0.458149</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_032">
+        <pose>-0.05625 4.347428 0.45 0 0 0.523599</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_033">
+        <pose>-0.062502 4.34354 0.45 0 0 0.589049</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_034">
+        <pose>-0.068486 4.339252 0.45 0 0 0.654498</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_035">
+        <pose>-0.074176 4.334582 0.45 0 0 0.719948</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_036">
+        <pose>-0.07955 4.32955 0.45 0 0 0.785398</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_037">
+        <pose>-0.084582 4.324176 0.45 0 0 0.850848</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_038">
+        <pose>-0.089252 4.318486 0.45 0 0 0.916298</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_039">
+        <pose>-0.09354 4.312502 0.45 0 0 0.981748</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_040">
+        <pose>-0.097428 4.30625 0.45 0 0 1.047198</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_041">
+        <pose>-0.100898 4.299757 0.45 0 0 1.112647</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_042">
+        <pose>-0.103936 4.293052 0.45 0 0 1.178097</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_043">
+        <pose>-0.10653 4.286162 0.45 0 0 1.243547</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_044">
+        <pose>-0.108667 4.279117 0.45 0 0 1.308997</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_045">
+        <pose>-0.110338 4.271948 0.45 0 0 1.374447</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_046">
+        <pose>-0.111538 4.264684 0.45 0 0 1.439897</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_047">
+        <pose>-0.112259 4.257358 0.45 0 0 1.505346</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_048">
+        <pose>-0.1125 4.25 0.45 0 0 1.570796</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_049">
+        <pose>-0.112259 4.242642 0.45 0 0 1.636246</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_050">
+        <pose>-0.111538 4.235316 0.45 0 0 1.701696</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_051">
+        <pose>-0.110338 4.228052 0.45 0 0 1.767146</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_052">
+        <pose>-0.108667 4.220883 0.45 0 0 1.832596</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_053">
+        <pose>-0.10653 4.213838 0.45 0 0 1.898046</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_054">
+        <pose>-0.103936 4.206948 0.45 0 0 1.963495</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_055">
+        <pose>-0.100898 4.200243 0.45 0 0 2.028945</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_056">
+        <pose>-0.097428 4.19375 0.45 0 0 2.094395</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_057">
+        <pose>-0.09354 4.187498 0.45 0 0 2.159845</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_058">
+        <pose>-0.089252 4.181514 0.45 0 0 2.225295</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_059">
+        <pose>-0.084582 4.175824 0.45 0 0 2.290745</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_060">
+        <pose>-0.07955 4.17045 0.45 0 0 2.356194</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_061">
+        <pose>-0.074176 4.165418 0.45 0 0 2.421644</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_062">
+        <pose>-0.068486 4.160748 0.45 0 0 2.487094</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_063">
+        <pose>-0.062502 4.15646 0.45 0 0 2.552544</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_064">
+        <pose>-0.05625 4.152572 0.45 0 0 2.617994</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_065">
+        <pose>-0.049757 4.149102 0.45 0 0 2.683444</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_066">
+        <pose>-0.043052 4.146064 0.45 0 0 2.748894</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_067">
+        <pose>-0.036162 4.14347 0.45 0 0 2.814343</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_068">
+        <pose>-0.029117 4.141333 0.45 0 0 2.879793</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_069">
+        <pose>-0.021948 4.139662 0.45 0 0 2.945243</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_070">
+        <pose>-0.014684 4.138462 0.45 0 0 3.010693</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_071">
+        <pose>-0.007358 4.137741 0.45 0 0 3.076143</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_072">
+        <pose>-0 4.1375 0.45 0 0 3.141593</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_073">
+        <pose>0.007358 4.137741 0.45 0 0 3.207043</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_074">
+        <pose>0.014684 4.138462 0.45 0 0 3.272492</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_075">
+        <pose>0.021948 4.139662 0.45 0 0 3.337942</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_076">
+        <pose>0.029117 4.141333 0.45 0 0 3.403392</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_077">
+        <pose>0.036162 4.14347 0.45 0 0 3.468842</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_078">
+        <pose>0.043052 4.146064 0.45 0 0 3.534292</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_079">
+        <pose>0.049757 4.149102 0.45 0 0 3.599742</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_080">
+        <pose>0.05625 4.152572 0.45 0 0 3.665191</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_081">
+        <pose>0.062502 4.15646 0.45 0 0 3.730641</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_082">
+        <pose>0.068486 4.160748 0.45 0 0 3.796091</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_083">
+        <pose>0.074176 4.165418 0.45 0 0 3.861541</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_084">
+        <pose>0.07955 4.17045 0.45 0 0 3.926991</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_085">
+        <pose>0.084582 4.175824 0.45 0 0 3.992441</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_086">
+        <pose>0.089252 4.181514 0.45 0 0 4.057891</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_087">
+        <pose>0.09354 4.187498 0.45 0 0 4.12334</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_088">
+        <pose>0.097428 4.19375 0.45 0 0 4.18879</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_089">
+        <pose>0.100898 4.200243 0.45 0 0 4.25424</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_090">
+        <pose>0.103936 4.206948 0.45 0 0 4.31969</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_091">
+        <pose>0.10653 4.213838 0.45 0 0 4.38514</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_092">
+        <pose>0.108667 4.220883 0.45 0 0 4.45059</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_093">
+        <pose>0.110338 4.228052 0.45 0 0 4.516039</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_094">
+        <pose>0.111538 4.235316 0.45 0 0 4.581489</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_095">
+        <pose>0.112259 4.242642 0.45 0 0 4.646939</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <link name="central_pillar_base">
+      <pose>0 0 1.25 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <cylinder><radius>0.135</radius><length>0.7</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <cylinder><radius>0.135</radius><length>0.7</length></cylinder>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="central_pillar_rim">
+      <pose>0 0 1.6 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <mesh><uri>model://robocon_2027_field/meshes/pillar_rim.obj</uri></mesh>
+        </geometry>
+        <material>
+          <ambient>0.313725 0.19451 0 1</ambient>
+          <diffuse>0.392157 0.243137 0 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <link name="central_pillar_rim_collision">
+      <collision name="segment_000">
+        <pose>0.1125 0 1.65 0 0 -1.570796</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_001">
+        <pose>0.112259 0.007358 1.65 0 0 -1.505346</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_002">
+        <pose>0.111538 0.014684 1.65 0 0 -1.439897</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_003">
+        <pose>0.110338 0.021948 1.65 0 0 -1.374447</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_004">
+        <pose>0.108667 0.029117 1.65 0 0 -1.308997</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_005">
+        <pose>0.10653 0.036162 1.65 0 0 -1.243547</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_006">
+        <pose>0.103936 0.043052 1.65 0 0 -1.178097</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_007">
+        <pose>0.100898 0.049757 1.65 0 0 -1.112647</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_008">
+        <pose>0.097428 0.05625 1.65 0 0 -1.047198</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_009">
+        <pose>0.09354 0.062502 1.65 0 0 -0.981748</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_010">
+        <pose>0.089252 0.068486 1.65 0 0 -0.916298</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_011">
+        <pose>0.084582 0.074176 1.65 0 0 -0.850848</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_012">
+        <pose>0.07955 0.07955 1.65 0 0 -0.785398</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_013">
+        <pose>0.074176 0.084582 1.65 0 0 -0.719948</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_014">
+        <pose>0.068486 0.089252 1.65 0 0 -0.654498</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_015">
+        <pose>0.062502 0.09354 1.65 0 0 -0.589049</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_016">
+        <pose>0.05625 0.097428 1.65 0 0 -0.523599</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_017">
+        <pose>0.049757 0.100898 1.65 0 0 -0.458149</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_018">
+        <pose>0.043052 0.103936 1.65 0 0 -0.392699</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_019">
+        <pose>0.036162 0.10653 1.65 0 0 -0.327249</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_020">
+        <pose>0.029117 0.108667 1.65 0 0 -0.261799</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_021">
+        <pose>0.021948 0.110338 1.65 0 0 -0.19635</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_022">
+        <pose>0.014684 0.111538 1.65 0 0 -0.1309</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_023">
+        <pose>0.007358 0.112259 1.65 0 0 -0.06545</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_024">
+        <pose>0 0.1125 1.65 0 0 0</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_025">
+        <pose>-0.007358 0.112259 1.65 0 0 0.06545</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_026">
+        <pose>-0.014684 0.111538 1.65 0 0 0.1309</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_027">
+        <pose>-0.021948 0.110338 1.65 0 0 0.19635</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_028">
+        <pose>-0.029117 0.108667 1.65 0 0 0.261799</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_029">
+        <pose>-0.036162 0.10653 1.65 0 0 0.327249</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_030">
+        <pose>-0.043052 0.103936 1.65 0 0 0.392699</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_031">
+        <pose>-0.049757 0.100898 1.65 0 0 0.458149</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_032">
+        <pose>-0.05625 0.097428 1.65 0 0 0.523599</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_033">
+        <pose>-0.062502 0.09354 1.65 0 0 0.589049</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_034">
+        <pose>-0.068486 0.089252 1.65 0 0 0.654498</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_035">
+        <pose>-0.074176 0.084582 1.65 0 0 0.719948</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_036">
+        <pose>-0.07955 0.07955 1.65 0 0 0.785398</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_037">
+        <pose>-0.084582 0.074176 1.65 0 0 0.850848</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_038">
+        <pose>-0.089252 0.068486 1.65 0 0 0.916298</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_039">
+        <pose>-0.09354 0.062502 1.65 0 0 0.981748</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_040">
+        <pose>-0.097428 0.05625 1.65 0 0 1.047198</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_041">
+        <pose>-0.100898 0.049757 1.65 0 0 1.112647</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_042">
+        <pose>-0.103936 0.043052 1.65 0 0 1.178097</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_043">
+        <pose>-0.10653 0.036162 1.65 0 0 1.243547</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_044">
+        <pose>-0.108667 0.029117 1.65 0 0 1.308997</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_045">
+        <pose>-0.110338 0.021948 1.65 0 0 1.374447</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_046">
+        <pose>-0.111538 0.014684 1.65 0 0 1.439897</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_047">
+        <pose>-0.112259 0.007358 1.65 0 0 1.505346</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_048">
+        <pose>-0.1125 0 1.65 0 0 1.570796</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_049">
+        <pose>-0.112259 -0.007358 1.65 0 0 1.636246</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_050">
+        <pose>-0.111538 -0.014684 1.65 0 0 1.701696</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_051">
+        <pose>-0.110338 -0.021948 1.65 0 0 1.767146</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_052">
+        <pose>-0.108667 -0.029117 1.65 0 0 1.832596</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_053">
+        <pose>-0.10653 -0.036162 1.65 0 0 1.898046</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_054">
+        <pose>-0.103936 -0.043052 1.65 0 0 1.963495</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_055">
+        <pose>-0.100898 -0.049757 1.65 0 0 2.028945</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_056">
+        <pose>-0.097428 -0.05625 1.65 0 0 2.094395</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_057">
+        <pose>-0.09354 -0.062502 1.65 0 0 2.159845</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_058">
+        <pose>-0.089252 -0.068486 1.65 0 0 2.225295</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_059">
+        <pose>-0.084582 -0.074176 1.65 0 0 2.290745</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_060">
+        <pose>-0.07955 -0.07955 1.65 0 0 2.356194</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_061">
+        <pose>-0.074176 -0.084582 1.65 0 0 2.421644</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_062">
+        <pose>-0.068486 -0.089252 1.65 0 0 2.487094</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_063">
+        <pose>-0.062502 -0.09354 1.65 0 0 2.552544</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_064">
+        <pose>-0.05625 -0.097428 1.65 0 0 2.617994</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_065">
+        <pose>-0.049757 -0.100898 1.65 0 0 2.683444</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_066">
+        <pose>-0.043052 -0.103936 1.65 0 0 2.748894</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_067">
+        <pose>-0.036162 -0.10653 1.65 0 0 2.814343</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_068">
+        <pose>-0.029117 -0.108667 1.65 0 0 2.879793</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_069">
+        <pose>-0.021948 -0.110338 1.65 0 0 2.945243</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_070">
+        <pose>-0.014684 -0.111538 1.65 0 0 3.010693</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_071">
+        <pose>-0.007358 -0.112259 1.65 0 0 3.076143</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_072">
+        <pose>-0 -0.1125 1.65 0 0 3.141593</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_073">
+        <pose>0.007358 -0.112259 1.65 0 0 3.207043</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_074">
+        <pose>0.014684 -0.111538 1.65 0 0 3.272492</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_075">
+        <pose>0.021948 -0.110338 1.65 0 0 3.337942</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_076">
+        <pose>0.029117 -0.108667 1.65 0 0 3.403392</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_077">
+        <pose>0.036162 -0.10653 1.65 0 0 3.468842</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_078">
+        <pose>0.043052 -0.103936 1.65 0 0 3.534292</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_079">
+        <pose>0.049757 -0.100898 1.65 0 0 3.599742</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_080">
+        <pose>0.05625 -0.097428 1.65 0 0 3.665191</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_081">
+        <pose>0.062502 -0.09354 1.65 0 0 3.730641</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_082">
+        <pose>0.068486 -0.089252 1.65 0 0 3.796091</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_083">
+        <pose>0.074176 -0.084582 1.65 0 0 3.861541</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_084">
+        <pose>0.07955 -0.07955 1.65 0 0 3.926991</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_085">
+        <pose>0.084582 -0.074176 1.65 0 0 3.992441</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_086">
+        <pose>0.089252 -0.068486 1.65 0 0 4.057891</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_087">
+        <pose>0.09354 -0.062502 1.65 0 0 4.12334</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_088">
+        <pose>0.097428 -0.05625 1.65 0 0 4.18879</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_089">
+        <pose>0.100898 -0.049757 1.65 0 0 4.25424</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_090">
+        <pose>0.103936 -0.043052 1.65 0 0 4.31969</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_091">
+        <pose>0.10653 -0.036162 1.65 0 0 4.38514</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_092">
+        <pose>0.108667 -0.029117 1.65 0 0 4.45059</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_093">
+        <pose>0.110338 -0.021948 1.65 0 0 4.516039</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_094">
+        <pose>0.111538 -0.014684 1.65 0 0 4.581489</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="segment_095">
+        <pose>0.112259 -0.007358 1.65 0 0 4.646939</pose>
+        <geometry>
+          <box><size>0.00766 0.045 0.1</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.42</mu><mu2>0.42</mu2></ode></friction>
+          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    </model>
+  </world>
+</sdf>

@@ -6,7 +6,6 @@ Open terminal. Run:
 
 ```bash
 cd ~/robot_sim_setup
-xhost +local:docker
 docker compose build
 ```
 
@@ -41,10 +40,11 @@ Time: ~2 min (+ logout/login if `newgrp` not enough).
 - ROS-GZ bridge (`ros-jazzy-ros-gz`)
 - Shared workspace: `./ws` on host = `/home/dev/ws` in container
 - GUI support (X11)
+- GPU: iGPU (AMD/Intel) by default; NVIDIA dGPU opt-in via `docker-compose.nvidia.yml`
 
 Works on: Ubuntu 22.04 / 24.04 with Docker.
 
-Why Docker (not native): ROS2 Jazzy native target = Ubuntu 24.04 (Noble). This PC = Ubuntu 22.04 (Jammy). Docker = clean, no system mess.
+Why Docker (not native): ROS2 Jazzy native target = Ubuntu 24.04 (Noble). Docker works on both 22.04 and 24.04 = clean, no system mess.
 
 ---
 
@@ -97,7 +97,22 @@ sudo nvidia-ctk runtime configure --runtime=docker
 sudo systemctl restart docker
 ```
 
-If NO NVIDIA GPU: open `docker-compose.yml`, delete the whole `deploy:` block (last 7 lines).
+GPU modes: the default `docker-compose.yml` passes the iGPU (`/dev/dri`) to the
+container, so Gazebo uses the low-power GPU and the NVIDIA card stays off.
+After installing the toolkit above, run heavy sims on the dGPU with:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.nvidia.yml up -d --force-recreate
+```
+
+Switch back to the iGPU with:
+
+```bash
+docker compose up -d --force-recreate
+```
+
+There is no automatic iGPU↔dGPU switching inside the container — pick the mode
+when you start it.
 
 Time: ~5 min.
 
@@ -107,7 +122,6 @@ Time: ~5 min.
 
 ```bash
 cd ~/robot_sim_setup
-xhost +local:docker
 docker compose build
 ```
 
@@ -121,7 +135,6 @@ Time: 15-30 min first time (download big). Later builds fast.
 
 ```bash
 cd ~/robot_sim_setup
-xhost +local:docker
 docker compose up -d
 docker compose exec robot_sim bash
 ```
@@ -132,10 +145,10 @@ Check ROS2:
 
 ```bash
 echo $ROS_DISTRO
-ros2 --version
+ros2 pkg list | wc -l
 ```
 
-Expected: `jazzy` and version printed.
+Expected: `jazzy` and a package count (e.g. 340).
 
 Check Gazebo:
 
@@ -191,13 +204,20 @@ ros2 launch ros_gz_sim gz_sim.launch.py gz_args:=empty.sdf
 
 Expected: Gazebo open + ROS2 nodes active.
 
-Check from Terminal 2:
+Terminal 2 — bridge Gazebo's clock into ROS (the launch file does not do this itself):
 
 ```bash
-ros2 topic list
+ros2 run ros_gz_bridge parameter_bridge "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"
 ```
 
-Expected: see `/clock` and other gz topics.
+Check from Terminal 3:
+
+```bash
+ros2 topic list | grep clock
+ros2 topic echo /clock --once
+```
+
+Expected: `/clock` listed and a clock message printed.
 
 ---
 
@@ -207,10 +227,22 @@ Start:
 
 ```bash
 cd ~/robot_sim_setup
-xhost +local:docker
 docker compose up -d
 docker compose exec robot_sim bash
 ```
+
+No `xhost` change is needed: compose forwards `DISPLAY`, `XAUTHORITY` and
+`XDG_RUNTIME_DIR` from the logged-in Wayland/Xwayland session. If the Gazebo
+window does not appear, check those three variables on the host and recreate
+the container so it picks up the current X cookie.
+
+GPU: the default is the iGPU. For the NVIDIA dGPU (after toolkit install):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.nvidia.yml up -d --force-recreate
+```
+
+Back to the iGPU: `docker compose up -d --force-recreate`.
 
 Stop:
 
@@ -236,9 +268,9 @@ source install/setup.bash
 | Problem | Fix |
 |---|---|
 | `permission denied` on docker.sock | Step 1 |
-| Gazebo window not open | run `xhost +local:docker` on host, then retry |
-| `could not connect to display` | check `echo $DISPLAY` on host; run `xhost +local:docker` |
-| NVIDIA error on container start | remove `deploy:` block in `docker-compose.yml` if no NVIDIA GPU |
+| Gazebo window not open | check `echo $DISPLAY $XAUTHORITY` on host, then `docker compose up -d --force-recreate` |
+| `could not connect to display` | the X cookie file is not reachable: verify `$XAUTHORITY` exists and is inside `$XDG_RUNTIME_DIR`, then recreate the container |
+| NVIDIA error on container start | run plain `docker compose up -d` (iGPU), or install the toolkit before using the nvidia override |
 | `ros2: command not found` inside container | run `source /opt/ros/jazzy/setup.bash` |
 | Build fail on apt | run `docker compose build --no-cache` |
 
@@ -249,7 +281,8 @@ source install/setup.bash
 ```
 ~/robot_sim_setup/
 ├── Dockerfile          # image: ROS2 Jazzy + Gazebo Harmonic
-├── docker-compose.yml  # run config (GUI, GPU, volumes)
+├── docker-compose.yml  # run config (GUI, iGPU, volumes)
+├── docker-compose.nvidia.yml  # opt-in override for the NVIDIA dGPU
 ├── .gitignore
 ├── SETUP_GUIDE.md      # this file
 └── ws/
@@ -284,3 +317,47 @@ source ~/.bashrc
 ```
 
 Time: ~20-30 min.
+
+---
+
+## 11. ABU Robocon 2027 field map
+
+The field package lives in `ws/src/robocon_2027_field`. `world/` and `models/`
+are generated; do not hand-edit them.
+
+Regenerate after changing dimensions or `config/field_params.yaml` (inside the
+container):
+
+```bash
+cd ~/ws/src/robocon_2027_field
+python3 tools/generate_field.py
+cd ~/ws
+colcon build --symlink-install --packages-select robocon_2027_field
+source install/setup.bash
+```
+
+Run with the Gazebo GUI (default) or headless:
+
+```bash
+ros2 launch robocon_2027_field robocon_2027_field.launch.py
+ros2 launch robocon_2027_field robocon_2027_field.launch.py gui:=false
+```
+
+The launch spawns the 40 Earth Blocks, 12 Sky Blocks and one Mustika at the
+initial poses. Check:
+
+```bash
+gz model --list | grep -cE 'earth_(red|blue)_'   # 40
+gz model --list | grep -c sky_r                  # 12
+gz model -m mustika -p                           # z = 0.554083
+```
+
+`config/field_params.yaml` holds the only simulation assumptions: the
+Storage Area visual toggle, the optional Ground Shared Area grid decals, block
+and ball RGB approximations, the Earth Block packing layout, and the physics
+engine/step/friction/restitution values. Document dimensions and Rulebook §14
+colours are hard-coded from `map.txt` and the PDFs, not from this file.
+
+`spawn_game_objects.py` keeps only the initial match set. Spare-Mustika refill
+(Rulebook V1.1 §3.6.6) belongs to the separate game-manager node, not the world
+file (map.txt §9).

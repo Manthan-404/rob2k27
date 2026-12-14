@@ -1,0 +1,980 @@
+#!/usr/bin/env python3
+"""Generate the ABU Robocon 2027 static field for Gazebo Harmonic.
+
+All dimensions are written in millimetres and converted to metres here.  Every
+number used below is copied from map.txt, which is itself cross-checked against
+Rulebook V1.1 and Appendix V1.1.  Run:
+
+    python3 tools/generate_field.py
+
+Outputs:
+    world/robocon_2027_field.sdf
+    models/robocon_2027_field/meshes/ramp.obj
+    models/robocon_2027_field/meshes/pillar_rim.obj
+    models/robocon_2027_field/meshes/mustika.obj
+    models/robocon_2027_field/materials/textures/mustika_albedo.png
+"""
+
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+import yaml
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# ---------------------------------------------------------------------------
+# Source-of-truth dimensions (millimetres)
+# ---------------------------------------------------------------------------
+FIELD = 11000.0
+HALF = FIELD / 2.0
+
+L1 = 6000.0
+L1_HALF = L1 / 2.0
+L1_TOP = 600.0
+L1_FLOOR = L1_HALF - 30.0  # 2970, inner face of the 30 mm perimeter barrier
+
+L2 = 3000.0
+L2_HALF = L2 / 2.0
+L2_TOP = 900.0
+
+BARRIER_T = 30.0
+BARRIER_H = 50.0
+BOUNDARY_T = 50.0
+BOUNDARY_H = 100.0
+
+GROUND_FLOOR_T = 100.0  # structural only; top surface is z = 0
+
+# Ground-level plan (all measured from the inner boundary face at +/-5500).
+GSA_HALF = 600.0
+GSA_SOUTH = -4850.0
+GSA_NORTH = -3650.0
+GSA_CELL = 200.0
+PILLAR_SQUARE = 1000.0
+PILLAR_SQUARE_CY = 4250.0
+
+# L1 plan.
+L1_SHARED_X = 500.0
+L1_SHARED_NORTH_Y = (2220.0, 2970.0)
+L1_SHARED_SOUTH_Y = (-2970.0, -2220.0)
+L1_DIVIDER_Y = (1500.0, 2220.0)
+L1_RETRY_X = (1500.0, 2200.0)
+L1_RETRY_Y = (2270.0, 2970.0)
+
+# Ramp / Transfer Area / stairs strip.
+STRIP_X = (3000.0, 4000.0)          # magnitude; Blue mirror, Red negative
+RAMP_Y = (-800.0, 2700.0)
+RAMP_RUN = RAMP_Y[1] - RAMP_Y[0]    # 3500
+RAMP_RISE = 600.0
+TRANSFER_Y = (-1800.0, -800.0)
+STAIR_RUN = 900.0
+STEP_L = 300.0
+STEP_H = 150.0
+GROUND_GAP = 300.0
+
+# Pillars.
+PILLAR_D = 270.0
+RECESS_D = 180.0
+PILLAR_H = 500.0
+RECESS_DEPTH = 100.0
+CENTRAL_PILLAR_H = 800.0
+CENTRAL_PILLAR_TOP = L2_TOP + CENTRAL_PILLAR_H
+
+# Mustika.
+MUSTIKA_D = 210.0
+MUSTIKA_R = MUSTIKA_D / 2.0
+# Sphere radius 105, rim radius 90 -> centre sits sqrt(105^2 - 90^2) above rim.
+MUSTIKA_Z = PILLAR_H + math.sqrt(MUSTIKA_R**2 - (RECESS_D / 2.0) ** 2)
+CENTRAL_MUSTIKA_Z = CENTRAL_PILLAR_TOP + math.sqrt(
+    MUSTIKA_R**2 - (RECESS_D / 2.0) ** 2
+)
+
+# Simulation assumption, overridden from config/field_params.yaml in main().
+SIM_MU = 0.5
+
+# Rulebook Section 14 colours.
+C = {
+    "ground_red": (240, 210, 210),
+    "ground_blue": (170, 210, 230),
+    "shared": (245, 240, 200),
+    "start_red": (223, 34, 34),
+    "start_blue": (50, 0, 255),
+    "storage_red": (240, 210, 210),
+    "storage_blue": (170, 210, 230),
+    "pillar": (100, 62, 0),
+    "l1_stairs_red": (235, 180, 160),
+    "l1_stairs_blue": (150, 215, 220),
+    "ramp_red": (200, 150, 140),
+    "ramp_blue": (130, 180, 200),
+    "l1_red": (235, 180, 160),
+    "l1_blue": (150, 215, 220),
+    "building_spot": (40, 100, 50),
+    "transfer_red": (245, 170, 60),
+    "transfer_blue": (60, 170, 245),
+    "barrier": (190, 190, 185),
+    "l2": (190, 190, 185),
+    "boundary": (100, 62, 0),
+    "divider": (100, 62, 0),
+    # Appendix Figure 3.2(c), indicative drawing detail.
+    "gsa_border": (205, 205, 200),
+    "gsa_even": (255, 250, 210),
+    "gsa_odd": (200, 200, 195),
+    "gsa_centre": (130, 75, 0),
+}
+
+
+def m(value_mm: float) -> float:
+    return value_mm / 1000.0
+
+
+def fmt(value: float) -> str:
+    return f"{value:.6f}".rstrip("0").rstrip(".") or "0"
+
+
+def rgb(values):
+    r, g, b = values
+    return f"{fmt(r / 255.0)} {fmt(g / 255.0)} {fmt(b / 255.0)} 1"
+
+
+def material(values, specular=0.05):
+    return (
+        "        <material>\n"
+        f"          <ambient>{rgb(tuple(0.8 * c for c in values))}</ambient>\n"
+        f"          <diffuse>{rgb(values)}</diffuse>\n"
+        f"          <specular>{fmt(specular)} {fmt(specular)} {fmt(specular)} 1</specular>\n"
+        "          <emissive>0 0 0 1</emissive>\n"
+        "        </material>\n"
+    )
+
+
+# ---------------------------------------------------------------------------
+# Mesh generation (small, dependency-free OBJ writers)
+# ---------------------------------------------------------------------------
+def _normal(p0, p1, p2):
+    ux, uy, uz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+    vx, vy, vz = p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]
+    nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+    length = math.sqrt(nx * nx + ny * ny + nz * nz)
+    if length == 0.0:
+        return (0.0, 0.0, 1.0)
+    return (nx / length, ny / length, nz / length)
+
+
+def write_polygon_obj(path: Path, polygons, header: str):
+    """Write flat-shaded polygons. Each polygon is a list of 3D points."""
+    lines = [f"# {header}", "# generated by generate_field.py"]
+    normal_index = 0
+    for polygon in polygons:
+        if len(polygon) < 3:
+            continue
+        n = _normal(polygon[0], polygon[1], polygon[2])
+        normal_index += 1
+        for point in polygon:
+            lines.append(f"v {point[0]:.9f} {point[1]:.9f} {point[2]:.9f}")
+        lines.append(f"vn {n[0]:.9f} {n[1]:.9f} {n[2]:.9f}")
+        base = len([ln for ln in lines if ln.startswith("v ")]) - len(polygon) + 1
+        face = " ".join(f"{base + i}//{normal_index}" for i in range(len(polygon)))
+        lines.append(f"f {face}")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def generate_ramp_mesh(path: Path):
+    """Wedge: x = +/-0.5, y = -1.75 (high 0.6) .. +1.75 (low 0.0), z >= 0."""
+    x0, x1 = -0.5, 0.5
+    ys, yn = -1.75, 1.75          # south / north
+    zs, zn = 0.6, 0.0             # high south end / low north end
+    a = (x0, ys, 0.0)
+    b = (x1, ys, 0.0)
+    c = (x1, yn, 0.0)
+    d = (x0, yn, 0.0)
+    e = (x0, ys, zs)
+    f = (x1, ys, zs)
+    # bottom, sloped top, high vertical end, two side triangles
+    polygons = [
+        [a, d, c, b],
+        [e, f, c, d],
+        [a, b, f, e],
+        [a, e, d],
+        [b, c, f],
+    ]
+    write_polygon_obj(path, polygons, "Level 1 ramp wedge, 3500 mm run, 600 mm rise")
+
+
+def generate_rim_mesh(path: Path, outer=0.135, inner=0.090, height=0.100, segments=96):
+    """Closed annular tube: outer wall, inner wall, top and bottom annuli."""
+    polygons = []
+    for i in range(segments):
+        t0 = 2.0 * math.pi * i / segments
+        t1 = 2.0 * math.pi * (i + 1) / segments
+        c0, s0 = math.cos(t0), math.sin(t0)
+        c1, s1 = math.cos(t1), math.sin(t1)
+        ob0 = (outer * c0, outer * s0, 0.0)
+        ob1 = (outer * c1, outer * s1, 0.0)
+        ot0 = (outer * c0, outer * s0, height)
+        ot1 = (outer * c1, outer * s1, height)
+        ib0 = (inner * c0, inner * s0, 0.0)
+        ib1 = (inner * c1, inner * s1, 0.0)
+        it0 = (inner * c0, inner * s0, height)
+        it1 = (inner * c1, inner * s1, height)
+        polygons.append([ob0, ob1, ot1, ot0])   # outer wall
+        polygons.append([ob0, ot0, ot1, ob1])   # inner wall, inward normal
+        polygons.append([ot0, ot1, it1, it0])   # top annulus, +z
+        # The bottom annulus is deliberately omitted: the pillar base cylinder
+        # already provides that face, and drawing both would be coplanar.
+    write_polygon_obj(path, polygons, "Pillar receptacle rim, outer 270 / inner 180")
+
+
+def generate_mustika_mesh(path: Path, radius=0.105, n_lon=48, n_lat=24):
+    """UV sphere with texture coordinates and smooth vertex normals."""
+    vertices = []
+    uvs = []
+    for i in range(n_lat + 1):
+        lat = -math.pi / 2.0 + math.pi * i / n_lat
+        clat, slat = math.cos(lat), math.sin(lat)
+        for j in range(n_lon + 1):
+            lon = 2.0 * math.pi * j / n_lon
+            clon, slon = math.cos(lon), math.sin(lon)
+            vertices.append(
+                (radius * clat * clon, radius * clat * slon, radius * slat)
+            )
+            uvs.append((j / n_lon, i / n_lat))
+
+    lines = ["# Mustika sphere, radius 0.105 m", "# generated by generate_field.py"]
+    for v in vertices:
+        lines.append(f"v {v[0]:.9f} {v[1]:.9f} {v[2]:.9f}")
+    for uv in uvs:
+        lines.append(f"vt {uv[0]:.9f} {uv[1]:.9f}")
+    for v in vertices:
+        length = math.sqrt(v[0] ** 2 + v[1] ** 2 + v[2] ** 2)
+        lines.append(f"vn {v[0] / length:.9f} {v[1] / length:.9f} {v[2] / length:.9f}")
+
+    def idx(ring, seg):
+        return ring * (n_lon + 1) + seg + 1
+
+    for i in range(n_lat):
+        for j in range(n_lon):
+            a = idx(i, j)
+            b = idx(i + 1, j)
+            c = idx(i + 1, j + 1)
+            d = idx(i, j + 1)
+            # Pole rows collapse one edge of the quad; keep only the
+            # non-degenerate triangle there.
+            if i == 0:
+                lines.append(f"f {a}/{a}/{a} {c}/{c}/{c} {b}/{b}/{b}")
+            elif i == n_lat - 1:
+                lines.append(f"f {a}/{a}/{a} {d}/{d}/{d} {b}/{b}/{b}")
+            else:
+                lines.append(f"f {a}/{a}/{a} {c}/{c}/{c} {b}/{b}/{b}")
+                lines.append(f"f {a}/{a}/{a} {d}/{d}/{d} {c}/{c}/{c}")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def generate_mustika_texture(path: Path, width=1024, height=512,
+                             yellow=(255, 184, 28), blue=(3, 37, 126)):
+    """Yellow base with blue curved panels, approximate Mikasa V300W pattern."""
+    image = Image.new("RGB", (width, height), tuple(yellow))
+    draw = ImageDraw.Draw(image)
+    blue = tuple(blue)
+    panel_count = 6
+    for k in range(panel_count):
+        for y in range(height):
+            t = y / (height - 1)
+            centre = (k + 0.5) / panel_count
+            centre += 0.035 * math.sin(2.0 * math.pi * (2.0 * t + 0.17 * k))
+            half = 0.045 + 0.012 * math.cos(2.0 * math.pi * (1.5 * t + 0.21 * k))
+            x0 = int(round((centre - half) * width))
+            x1 = int(round((centre + half) * width))
+            draw.line([(x0, y), (x1, y)], fill=blue)
+    image.save(path)
+
+
+# ---------------------------------------------------------------------------
+# SDF helpers
+# ---------------------------------------------------------------------------
+class WorldBuilder:
+    def __init__(self):
+        self.links = []
+        self.names = set()
+
+    def register(self, name):
+        if name in self.names:
+            raise ValueError(f"duplicate link name: {name}")
+        self.names.add(name)
+
+    def box(
+        self,
+        name,
+        bounds,
+        colour,
+        collision=True,
+        mu=None,
+        restitution=0.0,
+        specular=0.05,
+    ):
+        """bounds = (xmin, xmax, ymin, ymax, zmin, zmax) in millimetres."""
+        xmin, xmax, ymin, ymax, zmin, zmax = bounds
+        if not (xmax > xmin and ymax > ymin and zmax > zmin):
+            raise ValueError(f"bad box bounds for {name}: {bounds}")
+        self.register(name)
+        if mu is None:
+            mu = SIM_MU
+        cx = m((xmin + xmax) / 2.0)
+        cy = m((ymin + ymax) / 2.0)
+        cz = m((zmin + zmax) / 2.0)
+        sx = m(xmax - xmin)
+        sy = m(ymax - ymin)
+        sz = m(zmax - zmin)
+        collision_xml = ""
+        if collision:
+            collision_xml = (
+                '      <collision name="collision">\n'
+                "        <geometry>\n"
+                f"          <box><size>{fmt(sx)} {fmt(sy)} {fmt(sz)}</size></box>\n"
+                "        </geometry>\n"
+                "        <surface>\n"
+                "          <friction><ode>"
+                f"<mu>{fmt(mu)}</mu><mu2>{fmt(mu)}</mu2>"
+                "</ode></friction>\n"
+                "          <bounce>"
+                f"<restitution_coefficient>{fmt(restitution)}</restitution_coefficient>"
+                "</bounce>\n"
+                "        </surface>\n"
+                "      </collision>\n"
+            )
+        self.links.append(
+            f'    <link name="{name}">\n'
+            f"      <pose>{fmt(cx)} {fmt(cy)} {fmt(cz)} 0 0 0</pose>\n"
+            '      <visual name="visual">\n'
+            "        <geometry>\n"
+            f"          <box><size>{fmt(sx)} {fmt(sy)} {fmt(sz)}</size></box>\n"
+            "        </geometry>\n"
+            f"{material(colour, specular)}"
+            "      </visual>\n"
+            f"{collision_xml}"
+            "    </link>\n"
+        )
+
+    def mesh(self, name, uri, pose_xyz, colour, collision=True, mu=None,
+             pbr_xml=None):
+        self.register(name)
+        if mu is None:
+            mu = SIM_MU
+        x, y, z = pose_xyz
+        material_xml = pbr_xml if pbr_xml is not None else material(colour, 0.04)
+        collision_xml = ""
+        if collision:
+            collision_xml = (
+                '      <collision name="collision">\n'
+                "        <geometry>\n"
+                f"          <mesh><uri>{uri}</uri></mesh>\n"
+                "        </geometry>\n"
+                "        <surface>\n"
+                "          <friction><ode>"
+                f"<mu>{fmt(mu)}</mu><mu2>{fmt(mu)}</mu2>"
+                "</ode></friction>\n"
+                "        </surface>\n"
+                "      </collision>\n"
+            )
+        self.links.append(
+            f'    <link name="{name}">\n'
+            f"      <pose>{fmt(x)} {fmt(y)} {fmt(z)} 0 0 0</pose>\n"
+            '      <visual name="visual">\n'
+            "        <geometry>\n"
+            f"          <mesh><uri>{uri}</uri></mesh>\n"
+            "        </geometry>\n"
+            f"{material_xml}"
+            "      </visual>\n"
+            f"{collision_xml}"
+            "    </link>\n"
+        )
+
+    def cylinder(self, name, cx, cy, zmin, zmax, radius, colour, collision=True,
+                 mu=None):
+        self.register(name)
+        if mu is None:
+            mu = SIM_MU
+        cz = m((zmin + zmax) / 2.0)
+        length = m(zmax - zmin)
+        radius_m = m(radius)
+        collision_xml = ""
+        if collision:
+            collision_xml = (
+                '      <collision name="collision">\n'
+                "        <geometry>\n"
+                f"          <cylinder><radius>{fmt(radius_m)}</radius>"
+                f"<length>{fmt(length)}</length></cylinder>\n"
+                "        </geometry>\n"
+                "        <surface>\n"
+                "          <friction><ode>"
+                f"<mu>{fmt(mu)}</mu><mu2>{fmt(mu)}</mu2>"
+                "</ode></friction>\n"
+                "        </surface>\n"
+                "      </collision>\n"
+            )
+        self.links.append(
+            f'    <link name="{name}">\n'
+            f"      <pose>{fmt(m(cx))} {fmt(m(cy))} {fmt(cz)} 0 0 0</pose>\n"
+            '      <visual name="visual">\n'
+            "        <geometry>\n"
+            f"          <cylinder><radius>{fmt(radius_m)}</radius>"
+            f"<length>{fmt(length)}</length></cylinder>\n"
+            "        </geometry>\n"
+            f"{material(colour, 0.04)}"
+            "      </visual>\n"
+            f"{collision_xml}"
+            "    </link>\n"
+        )
+
+    def ramp_collision(self, name, sign, thickness=700.0, mu=None):
+        """Primitive collision slab matching the ramp's inclined top plane.
+
+        DART does not support mesh collision geometry.  A rotated box gives the
+        exact 9.73 degree running surface while the visible wedge stays a mesh.
+        The slab is thick enough to reach below the floor everywhere, so the
+        ramp also blocks like the solid wedge it represents rather than only
+        supporting an invisible running surface.
+        """
+        self.register(name)
+        if mu is None:
+            mu = SIM_MU
+        alpha = math.atan2(RAMP_RISE, RAMP_RUN)
+        length = math.hypot(RAMP_RUN, RAMP_RISE)
+        t = m(thickness)
+        cy = m((RAMP_Y[0] + RAMP_Y[1]) / 2.0) - 0.5 * t * math.sin(alpha)
+        cz = m(RAMP_RISE / 2.0) - 0.5 * t * math.cos(alpha)
+        self.links.append(
+            f'    <link name="{name}">\n'
+            f"      <pose>{fmt(m(sign * 3500.0))} {fmt(cy)} {fmt(cz)} "
+            f"{fmt(-alpha)} 0 0</pose>\n"
+            '      <collision name="collision">\n'
+            "        <geometry>\n"
+            f"          <box><size>{fmt(m(STRIP_X[1] - STRIP_X[0]))} "
+            f"{fmt(length)} {fmt(t)}</size></box>\n"
+            "        </geometry>\n"
+            "        <surface>\n"
+            "          <friction><ode>"
+            f"<mu>{fmt(mu)}</mu><mu2>{fmt(mu)}</mu2>"
+            "</ode></friction>\n"
+            "          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>\n"
+            "        </surface>\n"
+            "      </collision>\n"
+            "    </link>\n"
+        )
+
+    def ring_collision(self, name, cx, cy, zmin, zmax, outer, inner,
+                       segments=96, mu=None):
+        """Collision ring made from rigid boxes around a hollow cylinder.
+
+        The visible pillar rim is a mesh, but DART cannot collide with meshes.
+        The boxes approximate the 180 mm bore closely enough for the ball rim
+        contact while keeping the recess open.
+        """
+        self.register(name)
+        if mu is None:
+            mu = SIM_MU
+        zc = m((zmin + zmax) / 2.0)
+        height = m(zmax - zmin)
+        radius = m((outer + inner) / 2.0)
+        depth = m(outer - inner)
+        width = m((outer + inner) / 2.0 * 2.0 * math.tan(math.pi / segments)) * 1.04
+        collisions = []
+        for index in range(segments):
+            theta = 2.0 * math.pi * index / segments
+            x = m(cx) + radius * math.cos(theta)
+            y = m(cy) + radius * math.sin(theta)
+            yaw = theta - math.pi / 2.0
+            collisions.append(
+                f'      <collision name="segment_{index:03d}">\n'
+                f"        <pose>{fmt(x)} {fmt(y)} {fmt(zc)} 0 0 {fmt(yaw)}</pose>\n"
+                "        <geometry>\n"
+                f"          <box><size>{fmt(width)} {fmt(depth)} {fmt(height)}</size></box>\n"
+                "        </geometry>\n"
+                "        <surface>\n"
+                "          <friction><ode>"
+                f"<mu>{fmt(mu)}</mu><mu2>{fmt(mu)}</mu2>"
+                "</ode></friction>\n"
+                "          <bounce><restitution_coefficient>0</restitution_coefficient></bounce>\n"
+                "        </surface>\n"
+                "      </collision>\n"
+            )
+        self.links.append(
+            f'    <link name="{name}">\n'
+            + "".join(collisions)
+            + "    </link>\n"
+        )
+
+    def decal(self, name, bounds, colour, surface_z, layer="base"):
+        """Visual-only colour patch, 1 mm thick, laid over a structural face."""
+        gap = {"base": 0.5, "overlay": 1.5, "overlay2": 2.5}[layer]
+        xmin, xmax, ymin, ymax = bounds
+        self.box(
+            name,
+            (xmin, xmax, ymin, ymax, surface_z + gap, surface_z + gap + 1.0),
+            colour,
+            collision=False,
+            specular=0.0,
+        )
+
+
+# ---------------------------------------------------------------------------
+# Build the static world
+# ---------------------------------------------------------------------------
+def build_world(params):
+    global SIM_MU
+    physics = params["assumptions"]["physics"]
+    SIM_MU = float(physics["mu_cardboard_plywood"])
+    engine = str(physics["engine"])
+    step = float(physics["max_step_size"])
+    real_time_factor = float(physics["real_time_factor"])
+    physics_name = f"{step * 1000.0:g}ms"
+
+    b = WorldBuilder()
+
+    # 2. Floor halves, top surface z = 0.
+    b.box(
+        "ground_floor_red",
+        (-HALF, 0.0, -HALF, HALF, -GROUND_FLOOR_T, 0.0),
+        C["ground_red"],
+    )
+    b.box(
+        "ground_floor_blue",
+        (0.0, HALF, -HALF, HALF, -GROUND_FLOOR_T, 0.0),
+        C["ground_blue"],
+    )
+
+    # 2. Game Field Boundary, outside the 11000 x 11000 floor.
+    b.box(
+        "boundary_north",
+        (-HALF - BOUNDARY_T, HALF + BOUNDARY_T, HALF, HALF + BOUNDARY_T,
+         0.0, BOUNDARY_H),
+        C["boundary"],
+    )
+    b.box(
+        "boundary_south",
+        (-HALF - BOUNDARY_T, HALF + BOUNDARY_T, -HALF - BOUNDARY_T, -HALF,
+         0.0, BOUNDARY_H),
+        C["boundary"],
+    )
+    b.box(
+        "boundary_east",
+        (HALF, HALF + BOUNDARY_T, -HALF, HALF, 0.0, BOUNDARY_H),
+        C["boundary"],
+    )
+    b.box(
+        "boundary_west",
+        (-HALF - BOUNDARY_T, -HALF, -HALF, HALF, 0.0, BOUNDARY_H),
+        C["boundary"],
+    )
+
+    # 3.1 Start/Retry Zones (two per team, 700 x 700, 100 gap).
+    for team, colour in (("red", C["start_red"]), ("blue", C["start_blue"])):
+        if team == "red":
+            boxes = ((-5500.0, -4800.0), (-4700.0, -4000.0))
+        else:
+            boxes = ((4800.0, 5500.0), (4000.0, 4700.0))
+        for index, (x0, x1) in enumerate(boxes):
+            b.decal(
+                f"start_retry_{team}_{index}",
+                (x0, x1, -5500.0, -4800.0),
+                colour,
+                0.0,
+            )
+
+    # 3.2 Storage Areas, 2000 x 1000, flush in the North corners.
+    # Fill follows Rulebook 14 by default (same as ground = visually same).
+    # Thin team-colour outline always drawn so the area is marked in sim.
+    storage_red = C["storage_red"] if params["storage_visual"] == "table" else C["start_red"]
+    storage_blue = C["storage_blue"] if params["storage_visual"] == "table" else C["start_blue"]
+    b.decal("storage_red", (-5500.0, -3500.0, 4500.0, 5500.0), storage_red, 0.0)
+    b.decal("storage_blue", (3500.0, 5500.0, 4500.0, 5500.0), storage_blue, 0.0)
+    # Outline (visual aid): 30 mm border inside storage edge.
+    for name, x0, x1, colour in (
+        ("storage_red_outline", -5500.0, -3500.0, C["start_red"]),
+        ("storage_blue_outline", 3500.0, 5500.0, C["start_blue"]),
+    ):
+        y0, y1 = 4500.0, 5500.0
+        w = 30.0
+        for seg, bounds in (
+            ("n", (x0, x1, y1 - w, y1)),
+            ("s", (x0, x1, y0, y0 + w)),
+            ("w", (x0, x0 + w, y0 + w, y1 - w)),
+            ("e", (x1 - w, x1, y0 + w, y1 - w)),
+        ):
+            b.decal(f"{name}_{seg}", bounds, colour, 0.0, layer="overlay")
+
+    # 3.3 Shared square around the Mustika Pillar.
+    b.decal(
+        "mustika_pillar_shared_square",
+        (0.0 - PILLAR_SQUARE / 2.0, 0.0 + PILLAR_SQUARE / 2.0,
+         PILLAR_SQUARE_CY - PILLAR_SQUARE / 2.0,
+         PILLAR_SQUARE_CY + PILLAR_SQUARE / 2.0),
+        C["shared"],
+        0.0,
+    )
+
+    # 3.4 Ground Shared Area: 1200 x 1200 base, 100 border, 5 x 5 cells.
+    b.decal(
+        "ground_shared_area_base",
+        (-GSA_HALF, GSA_HALF, GSA_SOUTH, GSA_NORTH),
+        C["shared"],
+        0.0,
+    )
+    if params["shared_grid_decals"]:
+        b.decal(
+            "gsa_border_north",
+            (-600.0, 600.0, -3750.0, -3650.0),
+            C["gsa_border"],
+            0.0,
+            layer="overlay",
+        )
+        b.decal(
+            "gsa_border_south",
+            (-600.0, 600.0, -4850.0, -4750.0),
+            C["gsa_border"],
+            0.0,
+            layer="overlay",
+        )
+        b.decal(
+            "gsa_border_west",
+            (-600.0, -500.0, -4750.0, -3750.0),
+            C["gsa_border"],
+            0.0,
+            layer="overlay",
+        )
+        b.decal(
+            "gsa_border_east",
+            (500.0, 600.0, -4750.0, -3750.0),
+            C["gsa_border"],
+            0.0,
+            layer="overlay",
+        )
+        for r in range(5):
+            ymax = -3750.0 - GSA_CELL * r
+            ymin = ymax - GSA_CELL
+            for c in range(5):
+                xmin = -500.0 + GSA_CELL * c
+                xmax = xmin + GSA_CELL
+                if r == 2 and c == 2:
+                    colour = C["gsa_centre"]
+                elif (r + c) % 2 == 0:
+                    colour = C["gsa_even"]
+                else:
+                    colour = C["gsa_odd"]
+                b.decal(
+                    f"gsa_cell_{r}_{c}",
+                    (xmin, xmax, ymin, ymax),
+                    colour,
+                    0.0,
+                    layer="overlay",
+                )
+
+    # 3.5 Center Divider, Ground segments.
+    for index, (y0, y1) in enumerate(
+        ((-5500.0, -4850.0), (-3650.0, -3000.0),
+         (3000.0, 3750.0), (4750.0, 5500.0))
+    ):
+        b.box(
+            f"ground_center_divider_{index}",
+            (-15.0, 15.0, y0, y1, 0.0, BARRIER_H),
+            C["divider"],
+        )
+
+    # 4. Level 1 platform.
+    b.box(
+        "l1_platform",
+        (-L1_HALF, L1_HALF, -L1_HALF, L1_HALF, 0.0, L1_TOP),
+        C["barrier"],
+    )
+    b.decal("l1_top_red", (-3000.0, 0.0, -3000.0, 3000.0), C["l1_red"], L1_TOP)
+    b.decal("l1_top_blue", (0.0, 3000.0, -3000.0, 3000.0), C["l1_blue"], L1_TOP)
+
+    # 4. L1 Perimeter Barrier, 30 x 50, outer face flush with 6000 outline.
+    # North and south walls cover the corners; east/west walls stop at the
+    # corners and leave the 1000 mm Transfer Area openings.
+    b.box(
+        "l1_barrier_north",
+        (-3000.0, 3000.0, 2970.0, 3000.0, L1_TOP, L1_TOP + BARRIER_H),
+        C["barrier"],
+    )
+    b.box(
+        "l1_barrier_south",
+        (-3000.0, 3000.0, -3000.0, -2970.0, L1_TOP, L1_TOP + BARRIER_H),
+        C["barrier"],
+    )
+    b.box(
+        "l1_barrier_east_south",
+        (2970.0, 3000.0, -2970.0, -1800.0, L1_TOP, L1_TOP + BARRIER_H),
+        C["barrier"],
+    )
+    b.box(
+        "l1_barrier_east_north",
+        (2970.0, 3000.0, -800.0, 2970.0, L1_TOP, L1_TOP + BARRIER_H),
+        C["barrier"],
+    )
+    b.box(
+        "l1_barrier_west_south",
+        (-3000.0, -2970.0, -2970.0, -1800.0, L1_TOP, L1_TOP + BARRIER_H),
+        C["barrier"],
+    )
+    b.box(
+        "l1_barrier_west_north",
+        (-3000.0, -2970.0, -800.0, 2970.0, L1_TOP, L1_TOP + BARRIER_H),
+        C["barrier"],
+    )
+
+    # 4. L1 center divider, 30 x 50, 720 mm segments.
+    b.box(
+        "l1_center_divider_south",
+        (-15.0, 15.0, -2220.0, -1500.0, L1_TOP, L1_TOP + BARRIER_H),
+        C["divider"],
+    )
+    b.box(
+        "l1_center_divider_north",
+        (-15.0, 15.0, 1500.0, 2220.0, L1_TOP, L1_TOP + BARRIER_H),
+        C["divider"],
+    )
+
+    # 4.1 L1 Shared Areas: 1000 x 750, centred on the centre line.
+    b.decal(
+        "l1_shared_north",
+        (-500.0, 500.0, 2220.0, 2970.0),
+        C["shared"],
+        L1_TOP,
+        layer="overlay",
+    )
+    b.decal(
+        "l1_shared_south",
+        (-500.0, 500.0, -2970.0, -2220.0),
+        C["shared"],
+        L1_TOP,
+        layer="overlay",
+    )
+
+    # 4.2 Six Building Spots on L1.
+    l1_spots = {
+        "l1_spot_red_nw": (-2970.0, -2470.0, 2470.0, 2970.0),
+        "l1_spot_red_sw": (-2970.0, -2470.0, -2970.0, -2470.0),
+        "l1_spot_blue_ne": (2470.0, 2970.0, 2470.0, 2970.0),
+        "l1_spot_blue_se": (2470.0, 2970.0, -2970.0, -2470.0),
+        "l1_spot_shared_north": (-250.0, 250.0, 2470.0, 2970.0),
+        "l1_spot_shared_south": (-250.0, 250.0, -2970.0, -2470.0),
+    }
+    for name, bounds in l1_spots.items():
+        # Shared spots sit on top of the L1 Shared Area decal; the other four
+        # sit directly on the L1 top half.  Both rest on the layer below, with
+        # no float gap.
+        layer = "overlay2" if "shared" in name else "overlay"
+        b.decal(name, bounds, C["building_spot"], L1_TOP, layer=layer)
+
+    # 4.3 L1 Retry Zones.
+    b.decal(
+        "l1_retry_red",
+        (-L1_RETRY_X[1], -L1_RETRY_X[0], L1_RETRY_Y[0], L1_RETRY_Y[1]),
+        C["start_red"],
+        L1_TOP,
+        layer="overlay",
+    )
+    b.decal(
+        "l1_retry_blue",
+        (L1_RETRY_X[0], L1_RETRY_X[1], L1_RETRY_Y[0], L1_RETRY_Y[1]),
+        C["start_blue"],
+        L1_TOP,
+        layer="overlay",
+    )
+
+    # 5. Transfer Areas and ramps (one set per team, mirrored in X).
+    for side, sign, ramp_colour, stair_colour, transfer_colour in (
+        ("red", -1.0, C["ramp_red"], C["l1_stairs_red"], C["transfer_red"]),
+        ("blue", 1.0, C["ramp_blue"], C["l1_stairs_blue"], C["transfer_blue"]),
+    ):
+        xin, xout = sign * 3000.0, sign * 4000.0
+        xmin, xmax = min(xin, xout), max(xin, xout)
+        # Solid Transfer Area block, top z = 600, sides in ramp colour.
+        b.box(
+            f"transfer_{side}",
+            (xmin, xmax, TRANSFER_Y[0], TRANSFER_Y[1], 0.0, L1_TOP),
+            ramp_colour,
+        )
+        b.decal(
+            f"transfer_{side}_top",
+            (xmin, xmax, TRANSFER_Y[0], TRANSFER_Y[1]),
+            transfer_colour,
+            L1_TOP,
+        )
+        # Ramp wedge mesh, 3500 run, 600 rise.
+        b.mesh(
+            f"ramp_{side}",
+            "model://robocon_2027_field/meshes/ramp.obj",
+            (m(sign * 3500.0), m((RAMP_Y[0] + RAMP_Y[1]) / 2.0), 0.0),
+            ramp_colour,
+            collision=False,
+        )
+        b.ramp_collision(f"ramp_{side}_collision", sign)
+        # Three solid stairs, each 300 x 1000 x 150.  The lowest tread is at
+        # the south end; the steps rise toward the Transfer Area at -1800.
+        for index in range(3):
+            y0 = -2700.0 + STEP_L * index
+            y1 = y0 + STEP_L
+            tread_top = STEP_H * (index + 1)
+            b.box(
+                f"stairs_{side}_{index}",
+                (xmin, xmax, y0, y1, 0.0, tread_top),
+                stair_colour,
+            )
+
+    # 6. Level 2 platform.
+    b.box(
+        "l2_platform",
+        (-L2_HALF, L2_HALF, -L2_HALF, L2_HALF, L1_TOP, L2_TOP),
+        C["l2"],
+    )
+    l2_spots = {
+        "l2_spot_nw": (-1500.0, -1000.0, 1000.0, 1500.0),
+        "l2_spot_ne": (1000.0, 1500.0, 1000.0, 1500.0),
+        "l2_spot_sw": (-1500.0, -1000.0, -1500.0, -1000.0),
+        "l2_spot_se": (1000.0, 1500.0, -1500.0, -1000.0),
+    }
+    for name, bounds in l2_spots.items():
+        # No decal underneath: sit directly on the L2 top face.
+        b.decal(name, bounds, C["building_spot"], L2_TOP)
+
+    # Mustika Pillar: solid 0..400, annular rim 400..500 (recess floor 400).
+    b.cylinder(
+        "mustika_pillar_base",
+        0.0, PILLAR_SQUARE_CY,
+        0.0, PILLAR_H - RECESS_DEPTH,
+        PILLAR_D / 2.0, C["pillar"],
+    )
+    b.mesh(
+        "mustika_pillar_rim",
+        "model://robocon_2027_field/meshes/pillar_rim.obj",
+        (0.0, m(PILLAR_SQUARE_CY), m(PILLAR_H - RECESS_DEPTH)),
+        C["pillar"],
+        collision=False,
+    )
+    b.ring_collision(
+        "mustika_pillar_rim_collision",
+        0.0, PILLAR_SQUARE_CY,
+        PILLAR_H - RECESS_DEPTH, PILLAR_H,
+        PILLAR_D / 2.0, RECESS_D / 2.0,
+    )
+
+    # Central Pillar: solid 900..1600, annular rim 1600..1700.
+    b.cylinder(
+        "central_pillar_base",
+        0.0, 0.0,
+        L2_TOP, CENTRAL_PILLAR_TOP - RECESS_DEPTH,
+        PILLAR_D / 2.0, C["pillar"],
+    )
+    b.mesh(
+        "central_pillar_rim",
+        "model://robocon_2027_field/meshes/pillar_rim.obj",
+        (0.0, 0.0, m(CENTRAL_PILLAR_TOP - RECESS_DEPTH)),
+        C["pillar"],
+        collision=False,
+    )
+    b.ring_collision(
+        "central_pillar_rim_collision",
+        0.0, 0.0,
+        CENTRAL_PILLAR_TOP - RECESS_DEPTH, CENTRAL_PILLAR_TOP,
+        PILLAR_D / 2.0, RECESS_D / 2.0,
+    )
+
+    world = f'''<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="robocon_2027_field">
+    <physics name="{physics_name}" type="{engine}">
+      <max_step_size>{step:g}</max_step_size>
+      <real_time_factor>{real_time_factor:g}</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+
+    <scene>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.32 0.34 0.37 1</background>
+      <shadows>true</shadows>
+      <grid>false</grid>
+      <origin_visual>false</origin_visual>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 20 0 0 0</pose>
+      <diffuse>0.9 0.88 0.84 1</diffuse>
+      <specular>0.15 0.15 0.15 1</specular>
+      <direction>-0.4 0.25 -0.9</direction>
+    </light>
+    <light type="directional" name="fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 20 0 0 0</pose>
+      <diffuse>0.35 0.37 0.42 1</diffuse>
+      <specular>0.0 0.0 0.0 1</specular>
+      <direction>0.5 -0.4 -0.8</direction>
+    </light>
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+
+    <model name="game_field">
+      <static>true</static>
+      <self_collide>false</self_collide>
+{''.join(b.links)}    </model>
+  </world>
+</sdf>
+'''
+    return world
+
+
+def main():
+    config_path = ROOT / "config" / "field_params.yaml"
+    params = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    params["storage_visual"] = params.get("storage_visual", "table")
+    if params["storage_visual"] not in ("table", "saturated"):
+        raise SystemExit("storage_visual must be 'table' or 'saturated'")
+    params["shared_grid_decals"] = bool(params.get("shared_grid_decals", True))
+    assumptions = params.setdefault("assumptions", {})
+    physics = assumptions.setdefault("physics", {})
+    physics.setdefault("engine", "dart")
+    physics.setdefault("max_step_size", 0.001)
+    physics.setdefault("real_time_factor", 1.0)
+    if physics["engine"] not in ("dart", "bullet-featherstone"):
+        raise SystemExit("assumptions.physics.engine must be dart or bullet-featherstone")
+    panel = assumptions.get("mustika_panel_rgb", {})
+    yellow = tuple(panel.get("yellow", (255, 184, 28)))
+    blue = tuple(panel.get("blue", (3, 37, 126)))
+
+    meshes = ROOT / "models" / "robocon_2027_field" / "meshes"
+    textures = ROOT / "models" / "robocon_2027_field" / "materials" / "textures"
+    world_dir = ROOT / "world"
+    meshes.mkdir(parents=True, exist_ok=True)
+    textures.mkdir(parents=True, exist_ok=True)
+    world_dir.mkdir(parents=True, exist_ok=True)
+
+    generate_ramp_mesh(meshes / "ramp.obj")
+    generate_rim_mesh(meshes / "pillar_rim.obj")
+    generate_mustika_mesh(meshes / "mustika.obj")
+    # Preserve a user-supplied texture; generate default only if missing.
+    texture_path = textures / "mustika_albedo.png"
+    if not texture_path.exists():
+        generate_mustika_texture(texture_path, yellow=yellow, blue=blue)
+
+    world = build_world(params)
+    world_path = world_dir / "robocon_2027_field.sdf"
+    world_path.write_text(world, encoding="utf-8")
+
+    print(f"wrote {world_path}")
+    print(f"  links: {world.count('<link name=')}")
+    print(f"  ramp run: {RAMP_RUN:.0f} mm, rise: {RAMP_RISE:.0f} mm, "
+          f"slope: {math.degrees(math.atan2(RAMP_RISE, RAMP_RUN)):.3f} deg")
+    print(f"  Mustika centre at start: z = {MUSTIKA_Z:.3f} mm")
+    print(f"  Central Mustika centre: z = {CENTRAL_MUSTIKA_Z:.3f} mm")
+
+
+if __name__ == "__main__":
+    main()

@@ -29,18 +29,35 @@ RUN curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyri
        ros-jazzy-ros-gz-image \
     && rm -rf /var/lib/apt/lists/*
 
-# Dev user (matches common host UID 1000)
+# Dev user (matches common host UID 1000). The base image may already use this
+# UID/GID (e.g. the "ubuntu" user), in which case reuse and rename it.
 ARG USERNAME=dev
 ARG USER_UID=1000
 ARG USER_GID=1000
-RUN groupadd --gid ${USER_GID} ${USERNAME} 2>/dev/null || true \
-    && useradd --uid ${USER_UID} --gid ${USER_GID} -m ${USERNAME} 2>/dev/null || true \
-    && echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/${USERNAME} \
-    && chmod 0440 /etc/sudoers.d/${USERNAME}
+RUN set -eux; \
+    if getent passwd "${USER_UID}" >/dev/null; then \
+      old_user="$(getent passwd "${USER_UID}" | cut -d: -f1)"; \
+      old_group="$(getent group "${USER_GID}" | cut -d: -f1)"; \
+      if [ -n "${old_group}" ] && [ "${old_group}" != "${USERNAME}" ]; then \
+        groupmod -n "${USERNAME}" "${old_group}"; \
+      fi; \
+      if [ "${old_user}" != "${USERNAME}" ]; then \
+        usermod -l "${USERNAME}" -d "/home/${USERNAME}" -m "${old_user}"; \
+      fi; \
+    else \
+      if ! getent group "${USER_GID}" >/dev/null; then \
+        groupadd --gid "${USER_GID}" "${USERNAME}"; \
+      fi; \
+      useradd --uid "${USER_UID}" --gid "${USER_GID}" -m "${USERNAME}"; \
+    fi; \
+    echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/${USERNAME}"; \
+    chmod 0440 "/etc/sudoers.d/${USERNAME}"
 
 # ROS2 env sourced for user
 RUN echo "source /opt/ros/jazzy/setup.bash" >> /home/${USERNAME}/.bashrc \
-    && echo "export GZ_VERSION=harmonic" >> /home/${USERNAME}/.bashrc
+    && echo "export GZ_VERSION=harmonic" >> /home/${USERNAME}/.bashrc \
+    && printf '%s\n' 'source /opt/ros/jazzy/setup.bash' 'export GZ_VERSION=harmonic' > /etc/profile.d/ros2.sh \
+    && chmod 0644 /etc/profile.d/ros2.sh
 
 USER ${USERNAME}
 WORKDIR /home/${USERNAME}/ws

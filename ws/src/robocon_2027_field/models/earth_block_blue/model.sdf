@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<sdf version="1.11">
+  <model name="earth_block_blue">
+    <!-- Default spawn height: 18 cm centre (350 mm cube sits just above floor). -->
+    <pose>0 0 0.18 0 0 0</pose>
+    <static>false</static>
+    <self_collide>false</self_collide>
+    <link name="link">
+      <inertial>
+        <mass>0.6</mass>
+        <inertia>
+          <ixx>0.01225</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.01225</iyy><iyz>0</iyz>
+          <izz>0.01225</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><box><size>0.35 0.35 0.35</size></box></geometry>
+        <surface>
+          <friction>
+            <ode><mu>0.42</mu><mu2>0.42</mu2></ode>
+          </friction>
+          <contact><ode><kp>100000</kp><kd>1</kd><max_vel>0.1</max_vel><min_depth>0.001</min_depth></ode></contact>
+          <bounce><restitution_coefficient>0.0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.35 0.35 0.35</size></box></geometry>
+        <material><ambient>0.18823529411764706 0.25098039215686274 0.596078431372549 1</ambient><diffuse>0.23529411764705882 0.3137254901960784 0.7450980392156863 1</diffuse><specular>0.04 0.04 0.04 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

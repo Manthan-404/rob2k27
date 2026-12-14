@@ -1,0 +1,17 @@
+# Opt-in override: run Gazebo on the NVIDIA dGPU.
+#
+# Prerequisite: nvidia-container-toolkit installed on the host and the Docker
+# daemon restarted (see SETUP_GUIDE.md, step 3.2).
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.nvidia.yml up -d
+#
+# Switch back to the iGPU with plain `docker compose up -d --force-recreate`.
+services:
+  robot_sim:
+    gpus: all
+    environment:
+      # Force GLX/EGL to the NVIDIA driver when both GPUs are visible.
+      - __NV_PRIME_RENDER_OFFLOAD=1
+      - __GLX_VENDOR_LIBRARY_NAME=nvidia
+      - __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json

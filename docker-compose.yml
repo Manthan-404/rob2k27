@@ -15,11 +15,20 @@ services:
     tty: true
     environment:
       - DISPLAY=${DISPLAY}
+      - XAUTHORITY=${XAUTHORITY}
       - QT_X11_NO_MITSHM=1
       - XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ${XDG_RUNTIME_DIR}:${XDG_RUNTIME_DIR}
       - ./ws:/home/dev/ws
-    # NVIDIA GPU only: uncomment next 2 lines (needs nvidia-container-toolkit)
-    # gpus: all
+    # iGPU passthrough (default): Mesa uses the AMD Radeon iGPU; NVIDIA stays off.
+    # GIDs are the host's video/render groups (check: getent group video render).
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "44"   # video
+      - "992"  # render
+    # For heavy sims on the NVIDIA dGPU, layer the override file on top:
+    #   docker compose -f docker-compose.yml -f docker-compose.nvidia.yml up -d
+    # (requires nvidia-container-toolkit; see SETUP_GUIDE.md)
